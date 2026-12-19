@@ -1,0 +1,13 @@
+{
+  "name": "DietApp - Piano alimentare",
+  "short_name": "DietApp",
+  "lang": "it",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ec",
+  "theme_color": "#2f6b4f",
+  "icons": [
+    { "src": "icon.svg", "sizes": "192x192 512x512 any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

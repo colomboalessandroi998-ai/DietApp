@@ -1,0 +1,26 @@
+DietApp - guida
+
+1) PUBBLICARE L'APP (GitHub Pages)
+- Crea un account su github.com (gratis).
+- New repository: nome "dietapp", visibilita PUBLIC (le Pages gratuite lo richiedono). Qui non ci sono dati personali, solo il codice.
+- Add file > Upload files: trascina TUTTI i file della cartella DietApp (index.html, app.js, data.js, data2.js, sync.js,
+  style.css, sw.js, manifest.webmanifest, icon.svg). Trascina i file, non la cartella. Poi "Commit changes".
+- Settings > Pages > Source: "Deploy from a branch", branch "main", cartella "/ (root)", Save.
+- Dopo 1-2 minuti l'app e' su:  https://TUOUTENTE.github.io/dietapp/
+- Android: apri il link in Chrome > menu > Installa app. iPhone: Safari > Condividi > Aggiungi a schermata Home.
+
+2) SINCRONIZZARE I DATI TRA DISPOSITIVI
+- Crea un SECONDO repository: nome "dietapp-dati", visibilita PRIVATE, con la spunta "Add a README file".
+  (Deve essere privato: dentro ci sono peso, altezza e dieta. L'app rifiuta di collegarsi a un repository pubblico.)
+- Crea il token: Settings (del tuo profilo) > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token.
+    Nome: dietapp. Scadenza: la massima. Repository access: "Only select repositories" > scegli SOLO dietapp-dati.
+    Permissions > Repository permissions > Contents: "Read and write". Generate token e COPIALO subito (si vede una volta sola).
+- Nell'app: Persone > Sincronizzazione tra dispositivi. Repository: TUOUTENTE/dietapp-dati. Token: incolla. Collega.
+- Sull'altro dispositivo ripeti solo quest'ultimo passaggio con lo stesso repository e lo stesso token.
+- Se il token scade, l'app mostra "token scaduto": ne crei uno nuovo e lo incolli (Scollega e Collega di nuovo).
+
+3) AGGIORNARE L'APP
+Quando i file cambiano, ricaricali nel repository "dietapp" (Add file > Upload files, sostituisci). Poi ricarica la pagina.
+
+4) PROVARLA SUL PC SENZA PUBBLICARE
+Terminale nella cartella:  python -m http.server 8080   poi apri http://localhost:8080
