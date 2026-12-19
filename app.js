@@ -6,7 +6,7 @@ const SHARE = { c: .22, p: .36, s: .10, d: .32, x: .08 };
 const DAYS = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
 const DIFF = ['', 'Facile', 'Media', 'Impegnativa'];
 const DIETS = { onnivoro: ['Onnivora', ''], pesce: ['Pescetariana', 'MP'], veg: ['Vegetariana', 'MPFK'], vegan: ['Vegana', 'MPFKLUH'] };
-const ALLERG = { G: 'Glutine', L: 'Latte e lattosio', U: 'Uova', N: 'Frutta a guscio', A: 'Arachidi', S: 'Soia', E: 'Sesamo', F: 'Pesce', K: 'Molluschi e crostacei' };
+const ALLERG = { G: 'Glutine', L: 'Latte (allergia: niente latticini)', D: 'Lattosio (intolleranza: uso prodotti senza lattosio)', U: 'Uova', N: 'Frutta a guscio', A: 'Arachidi', S: 'Soia', E: 'Sesamo', F: 'Pesce', K: 'Molluschi e crostacei' };
 const ACT = { 1.2: 'Sedentario', 1.375: 'Leggero (1-3 allenamenti)', 1.55: 'Moderato (3-5 allenamenti)', 1.725: 'Intenso (6-7 allenamenti)' };
 const GOALS = { dimagrire: 'Dimagrire', mantenere: 'Mantenermi', massa: 'Mettere massa muscolare' };
 
@@ -130,6 +130,9 @@ function mainProt(r) {
   return 'latticini';
 }
 const STAPLE = new Set(['olio', 'cipolla', 'passata', 'parmigiano', 'pane', 'pasta', 'riso', 'avena', 'latte', 'farina', 'limone', 'brodo', 'curry', 'salsasoia', 'sesamo', 'semi', 'miele']);
+const LF = new Set(['latte', 'yogurt', 'ricotta', 'mozzarella', 'fiocchi', 'scamorza', 'stracchino', 'skyr', 'budinopro', 'gelatopro', 'proteine']); // prodotti che esistono anche senza lattosio
+const lactoseFree = () => S.people.some(p => (p.allerg || []).includes('D'));
+const iname = k => ING[k].n + (lactoseFree() && LF.has(k) ? ' (senza lattosio)' : '');
 const FRUITY = new Set(['mela-forno', 'banana-cioccolato', 'frutti-ricotta']);
 const LIMIT = { 'salumi': 1, 'carne rossa': 2, 'carne bianca': 3, 'pesce': 4, 'uova': 3, 'latticini': 3, 'legumi': 6 };
 
@@ -294,7 +297,7 @@ function viewShop() {
   const cats = {};
   Object.keys(sum).forEach(k => (cats[ING[k].cat] ||= []).push(k));
   const list = ['Ortofrutta', 'Panetteria', 'Carne e pesce', 'Salumi e formaggi', 'Frigo', 'Surgelati', 'Dispensa', 'Spezie'].filter(c => cats[c]).map(c =>
-    `<article class="card"><h3>${c}</h3>${cats[c].sort((a, b) => ING[a].n.localeCompare(ING[b].n)).map(k => `<label class="item"><input type="checkbox" data-have="${k}"${have[k] ? ' checked' : ''}><span>${ING[k].n}</span><b>${qty(k, sum[k])}</b></label>`).join('')}</article>`).join('');
+    `<article class="card"><h3>${c}</h3>${cats[c].sort((a, b) => ING[a].n.localeCompare(ING[b].n)).map(k => `<label class="item"><input type="checkbox" data-have="${k}"${have[k] ? ' checked' : ''}><span>${iname(k)}</span><b>${qty(k, sum[k])}</b></label>`).join('')}</article>`).join('');
   return weekNav() + `<label>Spesa da<select id="from">${opts(Object.fromEntries(DAYS.map((d, i) => [i, d])), fromDay)}</select></label>
   <p class="muted small">Spunta ciò che hai preso o hai già in casa. Pasta, riso, carne e pesce: peso a crudo. Legumi: peso cotto e sgocciolato. Sale, acqua, lievito e aromi non sono in elenco.</p>
   ${list || '<p>Crea prima il piano di questa settimana.</p>'}
@@ -304,7 +307,7 @@ function viewShop() {
 }
 async function shareList() {
   const sum = shopping(), have = S.have[wk()] || {};
-  const lines = Object.keys(sum).filter(k => !have[k]).sort((a, b) => ING[a].cat.localeCompare(ING[b].cat)).map(k => `- ${ING[k].n}: ${qty(k, sum[k])}`)
+  const lines = Object.keys(sum).filter(k => !have[k]).sort((a, b) => ING[a].cat.localeCompare(ING[b].cat)).map(k => `- ${iname(k)}: ${qty(k, sum[k])}`)
     .concat((S.extra[wk()] || []).filter(x => !x.done).map(x => '- ' + x.t));
   const text = 'Lista della spesa\n' + lines.join('\n');
   try {
@@ -364,7 +367,7 @@ function openRecipe(id, day, slot) {
   const rows = r.ing.map(([k, g], j) => {
     const each = portions.map(x => x.ing[j][1]);
     const fmt = v => v < 1 ? v.toFixed(1) : Math.round(v);
-    return `<tr><td>${ING[k].n}</td>${people.length ? each.map(v => `<td>${fmt(v)}</td>`).join('') + `<td><b>${fmt(each.reduce((a, b) => a + b, 0))}</b></td>` : `<td>${fmt(g)}</td>`}</tr>`;
+    return `<tr><td>${iname(k)}</td>${people.length ? each.map(v => `<td>${fmt(v)}</td>`).join('') + `<td><b>${fmt(each.reduce((a, b) => a + b, 0))}</b></td>` : `<td>${fmt(g)}</td>`}</tr>`;
   }).join('');
   modal(`<h2>${esc(r.name)}</h2><p class="row">${meta(r)}${stars(r)}</p><p class="row links">${links(r)}</p>
   <div class="scroll"><table><tr><th>Grammi</th>${people.length ? people.map(p => `<th>${esc(p.name)}</th>`).join('') + '<th>Totale</th>' : '<th>1 porzione</th>'}</tr>${rows}
@@ -437,6 +440,7 @@ document.addEventListener('click', e => {
     new: newRecipe,
     delx: () => { S.extra[wk()].splice(i, 1); save(); render(); },
     syncnow: () => syncNow(),
+    synclink: () => syncLink(),
     unsync: () => { if (confirm('Scollegare da GitHub? I dati restano su questo dispositivo.')) { sync = null; try { localStorage.removeItem(SKEY); } catch (e) { } render(); } },
     share: shareList,
     export: () => {

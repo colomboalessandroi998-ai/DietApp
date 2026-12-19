@@ -19,6 +19,7 @@ function syncHtml() {
   if (sync) return `<div class="card"><p>Collegato a <b>${esc(sync.repo)}</b>.</p>
     <p id="syncmsg" class="muted small">${sync.last ? 'Ultima sincronizzazione: ' + new Date(sync.last).toLocaleString('it-IT') : ''}</p>
     <button data-act="syncnow">Sincronizza ora</button> <button class="ghost" data-act="unsync">Scollega</button>
+    <p><button data-act="synclink">Collega un altro dispositivo (crea link)</button></p>
     <p class="muted small">I dati si aggiornano da soli quando apri l'app e dopo ogni modifica.</p></div>`;
   return `<form id="syncform" class="card"><p class="muted">Per avere gli stessi dati su telefono e computer. Serve un repository GitHub <b>privato</b> e un token (vedi LEGGIMI).</p>
     <label>Repository (utente/nome)<input name="repo" placeholder="mario/dietapp-dati" autocapitalize="off" autocorrect="off" required></label>
@@ -86,8 +87,23 @@ async function syncNow() {
   finally { syncBusy = false; }
 }
 
+// Link di collegamento: contiene repository e token nella parte dopo il # (non viene mai inviata a nessun server).
+async function syncLink() {
+  const link = location.origin + location.pathname + '#collega=' + encodeURIComponent(btoa(JSON.stringify({ repo: sync.repo, token: sync.token })));
+  try {
+    if (navigator.share) await navigator.share({ text: link });
+    else { await navigator.clipboard.writeText(link); alert('Link copiato. Contiene il token: trattalo come una password, aprilo solo sui tuoi dispositivi e cancellalo dopo.'); }
+  } catch (e) { if (e.name !== 'AbortError') prompt('Copia il link (contiene il token, trattalo come una password):', link); }
+}
+function collegaDaLink() {
+  const m = /^#collega=(.+)$/.exec(location.hash);
+  if (!m) return false;
+  history.replaceState(null, '', location.pathname + location.search); // toglie il token dalla barra degli indirizzi
+  try { const c = JSON.parse(atob(decodeURIComponent(m[1]))); tab = 'persone'; render(); connectSync({ get: k => c[k] }); return true; } catch (e) { return false; }
+}
+
 if (typeof window !== 'undefined' && window.addEventListener) {
-  window.addEventListener('load', () => syncNow());
+  window.addEventListener('load', () => { if (!collegaDaLink()) syncNow(); });
   window.addEventListener('online', () => syncNow());
   document.addEventListener('visibilitychange', () => { if (!document.hidden) syncNow(); });
 }
