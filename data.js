@@ -69,6 +69,9 @@ radicchio|Radicchio|Ortofrutta|23|1.4|4|0.2|||1 2 3 10 11 12
 fagiolini|Fagiolini|Ortofrutta|31|2|5|0.2|||6 7 8 9
 porri|Porri|Ortofrutta|30|2|5|0.3|||1 2 3 10 11 12
 insalata|Insalata mista|Ortofrutta|15|1.3|2|0.2|
+iceberg|Insalata iceberg|Ortofrutta|14|0.9|3|0.1|
+romana|Lattuga romana|Ortofrutta|17|1.2|3|0.3|
+songino|Songino|Ortofrutta|21|2|3.6|0.4|
 rucola|Rucola|Ortofrutta|25|2.6|2|0.7|
 cetrioli|Cetrioli|Ortofrutta|14|0.7|2|0.1|||5 6 7 8 9
 cipolla|Cipolle|Ortofrutta|40|1|9|0.1|
