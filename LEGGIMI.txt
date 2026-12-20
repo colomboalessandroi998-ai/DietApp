@@ -15,7 +15,7 @@ DietApp - guida
 - Crea il token: Settings (del tuo profilo) > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token.
     Nome: dietapp. Scadenza: la massima. Repository access: "Only select repositories" > scegli SOLO dietapp-dati.
     Permissions > Repository permissions > Contents: "Read and write". Generate token e COPIALO subito (si vede una volta sola).
-- Nell'app: Persone > Sincronizzazione tra dispositivi. Repository: TUOUTENTE/dietapp-dati. Token: incolla. Collega.
+- Nell'app: menu ☰ in alto a destra > Sincronizzazione tra dispositivi. Repository: TUOUTENTE/dietapp-dati. Token: incolla. Collega.
 - Sull'altro dispositivo ripeti solo quest'ultimo passaggio con lo stesso repository e lo stesso token.
 - Se il token scade, l'app mostra "token scaduto": ne crei uno nuovo e lo incolli (Scollega e Collega di nuovo).
 

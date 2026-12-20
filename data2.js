@@ -8,7 +8,7 @@ bietole|Bietole|Ortofrutta|20|2|3|0.2|||10 11 12 1 2 3 4 5
 carciofi|Carciofi surgelati|Surgelati|40|3|5|0.2
 cavolini|Cavolini di Bruxelles|Ortofrutta|43|4|6|0.5|||10 11 12 1 2 3
 biscotti|Biscotti secchi|Dispensa|430|7|72|13|GL
-panettone|Panettone|Dispensa|360|6|55|13|GLU
+panettone|Panettone|Dispensa|360|6|55|13|GLU||11 12 1
 ravioli|Ravioli ricotta e spinaci|Frigo|270|11|40|7|GLU
 platessa|Filetti di platessa|Surgelati|80|17|0|1|F
 macinatotacchino|Macinato di tacchino|Carne e pesce|105|20|0|3|M

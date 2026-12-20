@@ -43,7 +43,7 @@ async function connectSync(d) {
       S._ts = confirm('Su GitHub ci sono già dei dati.\n\nOK = scarica quelli e sostituisci i dati di questo dispositivo.\nAnnulla = tieni i dati di questo dispositivo e sovrascrivi GitHub.') ? 0 : Date.now();
     }
   } catch (e) { sync = prev; return syncMsg('Errore: ' + e.message); }
-  saveSync(); render(); syncNow();
+  saveSync(); render(); refreshSettings(); syncNow();
 }
 
 function schedulePush() {
@@ -99,11 +99,13 @@ function collegaDaLink() {
   const m = /^#collega=(.+)$/.exec(location.hash);
   if (!m) return false;
   history.replaceState(null, '', location.pathname + location.search); // toglie il token dalla barra degli indirizzi
-  try { const c = JSON.parse(atob(decodeURIComponent(m[1]))); tab = 'persone'; render(); connectSync({ get: k => c[k] }); return true; } catch (e) { return false; }
+  try { const c = JSON.parse(atob(decodeURIComponent(m[1]))); tab = 'persone'; render(); openSettings(); connectSync({ get: k => c[k] }); return true; } catch (e) { return false; }
 }
 
 if (typeof window !== 'undefined' && window.addEventListener) {
   window.addEventListener('load', () => { if (!collegaDaLink()) syncNow(); });
   window.addEventListener('online', () => syncNow());
+  // Controllo periodico: ogni minuto, se l'app è aperta e visibile (e nessuna finestra è aperta), guarda se su GitHub ci sono dati più recenti
+  setInterval(() => { if (!document.hidden && !dlg.open) syncNow(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) syncNow(); });
 }

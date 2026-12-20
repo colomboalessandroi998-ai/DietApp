@@ -133,7 +133,7 @@ function forbidden() {
 }
 const safe = (r, flags = forbidden()) => r.ing.every(([k]) => ![...ING[k].flags].some(f => flags.has(f)));
 const likes = r => !S.prefs.blocked.includes(r.id) && !r.ing.some(([k]) => S.prefs.disliked.includes(k));
-const inSeason = (r, month) => r.ing.every(([k, g]) => !ING[k].mesi || g < 80 || ING[k].mesi.includes(month));
+const inSeason = (r, month) => r.ing.every(x => !seasonal(x) || ING[x[0]].mesi.includes(month));
 function mainProt(r) {
   let best = null, max = 6;
   r.ing.forEach(([k, g]) => { const v = ING[k].p * g / 100; if (PROT_KEYS.has(k) && v > max) { max = v; best = k; } });
@@ -164,7 +164,7 @@ const limits = day => day > 4 ? [S.prefs.eMin, S.prefs.eDiff] : [S.prefs.wMin, S
 
 function candidates(slot, day) {
   const flags = forbidden(), month = addDays(week, day).getMonth() + 1, [min, diff] = limits(day);
-  const ok = ALL.filter(r => r.meals.includes(slot) && safe(r, flags) && likes(r));
+  const ok = ALL.filter(r => r.meals.includes(slot) && safe(r, flags) && likes(r) && available(r, month));
   const fit = ok.filter(r => r.min <= min && r.diff <= diff);
   return fit.length ? fit : ok; // tempo e difficoltà si allentano, allergie e dieta mai
 }
@@ -235,7 +235,44 @@ function generate() {
 
 /* ---------- Viste ---------- */
 const stars = r => `<button class="star${S.favs[r.id] ? ' on' : ''}" data-act="fav" data-id="${esc(r.id)}" aria-label="Preferito">${S.favs[r.id] ? '★' : '☆'}</button>`;
-const meta = r => `<span class="chip">⏱ ${r.min} min</span><span class="chip d${r.diff}">${DIFF[r.diff]}</span>`;
+/* ---------- Stagionalità ---------- */
+const MESI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+const FESTIVE = new Set(['panettone']); // prodotti che si trovano solo nel periodo giusto: fuori stagione il piano non li propone mai
+// Ingredienti che contano per la stagione: frutta e verdura se in quantità rilevante (>= 80 g), tutto il resto sempre
+const seasonal = ([k, g]) => ING[k].mesi && (ING[k].cat !== 'Ortofrutta' || g >= 80);
+const available = (r, month) => r.ing.every(([k]) => !FESTIVE.has(k) || ING[k].mesi.includes(month));
+function monthRange(ms) {
+  const set = new Set(ms), out = [];
+  if (set.size >= 12) return "tutto l'anno";
+  for (const m of ms) {
+    if (set.has(m === 1 ? 12 : m - 1)) continue; // non è l'inizio di un periodo
+    let e = m;
+    while (set.has(e === 12 ? 1 : e + 1)) e = e === 12 ? 1 : e + 1;
+    out.push(e === m ? MESI[m - 1] : `${MESI[m - 1]}–${MESI[e - 1]}`);
+  }
+  return out.join(', ');
+}
+function seasonInfo(r) {
+  const s = r.ing.filter(seasonal);
+  if (!s.length) return null;
+  let ms = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  s.forEach(([k]) => ms = ms.filter(m => ING[k].mesi.includes(m)));
+  return { keys: s.map(x => x[0]), months: ms }; // months = mesi in cui tutti gli ingredienti stagionali sono di stagione
+}
+const seasonIcon = keys => keys.some(k => FESTIVE.has(k)) ? '🎄' : '🌿';
+const seasonText = si => si.months.length ? monthRange(si.months) : 'stagioni diverse';
+const seasonTag = r => { const si = seasonInfo(r); return si ? ` · ${seasonIcon(si.keys)} ${seasonText(si)}` : ''; };
+function seasonNote(r) {
+  const s = r.ing.filter(seasonal);
+  if (!s.length) return '';
+  return `<p class="muted small">${seasonIcon(s.map(x => x[0]))} Ingredienti stagionali: ${s.map(([k]) => `${ING[k].n} (${monthRange(ING[k].mesi)})`).join(', ')}.</p>`;
+}
+const metaM = (r, month = new Date().getMonth() + 1) => {
+  const si = seasonInfo(r);
+  const chip = si ? `<span class="chip ${si.months.includes(month) ? 'in' : 'out'}">${seasonIcon(si.keys)} ${seasonText(si)}</span>` : '';
+  return `<span class="chip">⏱ ${r.min} min</span><span class="chip d${r.diff}">${DIFF[r.diff]}</span>${chip}`;
+};
+const meta = r => metaM(r);
 
 function viewPeople() {
   const cards = S.people.map((p, i) => {
@@ -255,18 +292,27 @@ function viewPeople() {
   <h2>Personalizza il piano</h2><form id="prefs">
   <section class="card pref"><h3>🍴 Pasti del giorno</h3><p class="muted small">Tocca per attivare o disattivare. Il fabbisogno viene diviso tra i pasti scelti.</p>
   <div class="pills">${ORDER.map(k => `<label class="pill"><input type="checkbox" name="meal" value="${k}"${pr.meals[k] ? ' checked' : ''}><span><i>${SLOTI[k]}</i>${SLOT[k]}</span></label>`).join('')}</div></section>
-  <section class="card pref"><h3>⏱ Tempo e difficoltà</h3>
+  <details class="card pref"><summary>⏱ Tempo e difficoltà</summary>
   <h4>🗓 Lunedì – venerdì</h4><p class="lbl">Tempo massimo</p>${seg('wMin', mins, pr.wMin)}<p class="lbl">Difficoltà</p>${seg('wDiff', diffs, pr.wDiff)}
-  <h4>🏖 Sabato e domenica</h4><p class="lbl">Tempo massimo</p>${seg('eMin', mins, pr.eMin)}<p class="lbl">Difficoltà</p>${seg('eDiff', diffs, pr.eDiff)}</section>
+  <h4>🏖 Sabato e domenica</h4><p class="lbl">Tempo massimo</p>${seg('eMin', mins, pr.eMin)}<p class="lbl">Difficoltà</p>${seg('eDiff', diffs, pr.eDiff)}</details>
   <section class="card pref"><label class="switch"><input type="checkbox" name="season"${pr.season ? ' checked' : ''}><span class="sw"></span><span><b>🌿 Frutta e verdura di stagione</b><small>Preferisco i prodotti del mese</small></span></label></section>
-  <section class="card pref"><h3>🚫 Ingredienti da evitare <span class="badge" id="discount">${pr.disliked.length}</span></h3><p class="muted small">Tocca per escluderli dal piano. Allergie, intolleranze e reflusso si impostano nella scheda della persona.</p>
-  <input type="search" id="dissearch" placeholder="Cerca un ingrediente…" autocomplete="off"><div id="distags">${dis}</div></section>
+  <details class="card pref"><summary>🚫 Ingredienti da evitare <span class="badge" id="discount">${pr.disliked.length}</span></summary><p class="muted small">Tocca per escluderli dal piano. Allergie, intolleranze e reflusso si impostano nella scheda della persona.</p>
+  <input type="search" id="dissearch" placeholder="Cerca un ingrediente…" autocomplete="off"><div id="distags">${dis}</div></details>
   ${pr.blocked.length ? `<p><button type="button" class="ghost" data-act="unblock">Ripristina le ${pr.blocked.length} ricette escluse</button></p>` : ''}</form>
-  <h2>Sincronizzazione tra dispositivi</h2>${syncHtml()}
-  <details class="card"><summary>💾 Backup manuale (facoltativo)</summary><p class="muted small">${typeof sync !== 'undefined' && sync ? 'I dati sono già salvati su GitHub e sincronizzati: questo è solo una copia di sicurezza in più.' : 'Senza sincronizzazione i dati restano solo su questo dispositivo: fai ogni tanto un backup.'}</p>
-  <button data-act="export">Esporta backup</button> <label class="btn">Importa backup<input type="file" id="import" accept=".json" hidden></label></details>
+  
+  
+  
   <p class="muted small">Le stime (formula di Mifflin-St Jeor) sono indicative e non sostituiscono medico o nutrizionista, soprattutto in gravidanza, allattamento, con patologie o disturbi alimentari. Per le allergie controlla sempre le etichette.</p>`;
 }
+
+// Menu in alto (☰): sincronizzazione tra dispositivi e backup
+function settingsHtml() {
+  return `<div id="settings"><h2>Sincronizzazione e backup</h2><h3>Sincronizzazione tra dispositivi</h3>${syncHtml()}
+  <details class="card"><summary>💾 Backup manuale (facoltativo)</summary><p class="muted small">${typeof sync !== 'undefined' && sync ? 'I dati sono già salvati su GitHub e sincronizzati: questo è solo una copia di sicurezza in più.' : 'Senza sincronizzazione i dati restano solo su questo dispositivo: fai ogni tanto un backup.'}</p>
+  <button data-act="export">Esporta backup</button> <label class="btn">Importa backup<input type="file" id="import" accept=".json" hidden></label></details></div>`;
+}
+const openSettings = () => modal(settingsHtml());
+const refreshSettings = () => { if (dlg.open && dlg.querySelector('#settings')) openSettings(); }; // ridisegna il menu se è aperto (dopo collega/scollega)
 
 function weekNav() {
   const end = addDays(week, 6), f = d => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
@@ -277,7 +323,7 @@ function viewPlan() {
   const plan = S.plans[wk()], flags = forbidden();
   if (!plan) return weekNav() + `<div class="card center"><p>Nessun piano per questa settimana.</p><button class="primary" data-act="gen">Crea il piano della settimana</button></div>`;
   const days = plan.map((d, i) => {
-    const date = addDays(week, i);
+    const date = addDays(week, i), meta = r => metaM(r, date.getMonth() + 1); // il chip di stagione si confronta con il mese di quel giorno
     const totals = S.people.map(p => {
       let kc = 0, pt = 0;
       ORDER.forEach(s => { const m = d[s], r = m && !m.skip && BYID.get(m.id); if (r) { const x = portion(r, p, s); kc += x.kcal; pt += x.p; } });
@@ -388,13 +434,13 @@ const links = r => {
     <a class="btn" href="https://www.youtube.com/results?search_query=${q('ricetta ' + base)}&sp=EgIQAQ%253D%253D" target="_blank" rel="noopener">▶ Video ricetta</a>`;
 };
 function openRecipe(id, day, slot) {
-  const r = BYID.get(id), people = S.people;
+  const r = BYID.get(id), people = S.people, mo = day !== undefined && day !== '' ? addDays(week, +day).getMonth() + 1 : undefined;
   const portions = people.map(p => portion(r, p, slot || r.meals[0]));
   const rows = r.ing.map(([k, g], j) => {
     const each = portions.map(x => x.ing[j][1]);
     return `<tr><td>${iname(k)}</td>${people.length ? each.map(v => `<td>${amount(k, v)}</td>`).join('') + `<td><b>${amount(k, each.reduce((a, b) => a + b, 0))}</b></td>` : `<td>${amount(k, g)}</td>`}</tr>`;
   }).join('');
-  modal(`<h2>${esc(r.name)}</h2><p class="row">${meta(r)}${stars(r)}</p><p class="row links">${links(r)}</p>
+  modal(`<h2>${esc(r.name)}</h2><p class="row">${metaM(r, mo)}${stars(r)}</p>${seasonNote(r)}<p class="row links">${links(r)}</p>
   <div class="scroll"><table><tr><th>Ingrediente</th>${people.length ? people.map(p => `<th>${esc(p.name)}</th>`).join('') + '<th>Totale</th>' : '<th>1 porzione</th>'}</tr>${rows}
   ${people.length ? `<tr class="muted"><td>kcal</td>${portions.map(x => `<td>${Math.round(x.kcal)}</td>`).join('')}<td></td></tr>` : ''}</table></div>
   <p class="muted small">Pasta, riso, carne e pesce: peso a crudo. Legumi: cotti e sgocciolati. Liquidi in ml, 1 cucchiaio = circa 15 ml.</p><h3>Preparazione</h3><div class="steps">${r.steps.map((s, i) => stepHtml(s, i, r.name)).join('')}</div>
@@ -405,7 +451,7 @@ function openSwap(day, slot) {
   const pool = candidates(slot, day).filter(r => r.id !== cur);
   const chosen = new Set(pool.filter(r => S.favs[r.id]).slice(0, 5));
   for (let i = 0; chosen.size < Math.min(10, pool.length) && i < 300; i++) chosen.add(pool[Math.random() * pool.length | 0]);
-  const item = r => `<button class="choice" data-act="use" data-id="${esc(r.id)}" data-day="${day}" data-slot="${slot}">${S.favs[r.id] ? '★ ' : ''}${esc(r.name)}<small>${r.min} min · ${DIFF[r.diff]}</small></button>`;
+  const item = r => `<button class="choice" data-act="use" data-id="${esc(r.id)}" data-day="${day}" data-slot="${slot}">${S.favs[r.id] ? '★ ' : ''}${esc(r.name)}<small>${r.min} min · ${DIFF[r.diff]}${seasonTag(r)}</small></button>`;
   modal(`<h2>Cambia ${SLOT[slot].toLowerCase()}</h2><input id="swapq" type="search" placeholder="Cerca tra tutte le ricette adatte"><div id="swaplist">${[...chosen].map(item).join('') || '<p>Nessuna alternativa compatibile.</p>'}</div>
   <p><button data-act="swap" data-day="${day}" data-slot="${slot}">Altre proposte</button></p>`);
   $('#swapq').oninput = e => {
@@ -443,6 +489,7 @@ document.addEventListener('click', e => {
   const { act, id, i, day, slot, n } = b.dataset;
   const meal = () => S.plans[wk()][day][slot];
   const acts = {
+    menu: openSettings,
     tab: () => { tab = b.dataset.tab; render(); scrollTo(0, 0); },
     close: () => dlg.close(),
     edit: () => editPerson(+i),
@@ -466,7 +513,7 @@ document.addEventListener('click', e => {
     delx: () => { S.extra[wk()].splice(i, 1); save(); render(); },
     syncnow: () => syncNow(),
     synclink: () => syncLink(),
-    unsync: () => { if (confirm('Scollegare da GitHub? I dati restano su questo dispositivo.')) { sync = null; try { localStorage.removeItem(SKEY); } catch (e) { } render(); } },
+    unsync: () => { if (confirm('Scollegare da GitHub? I dati restano su questo dispositivo.')) { sync = null; try { localStorage.removeItem(SKEY); } catch (e) { } render(); refreshSettings(); } },
     share: shareList,
     export: () => {
       const a = document.createElement('a');

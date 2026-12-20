@@ -2,7 +2,8 @@
 @media (prefers-color-scheme:dark){:root{--bg:#141815;--card:#1e2420;--ink:#e8ede9;--muted:#98a69e;--line:#313a34;--accent:#6fbf95;--on:#0d1a12;--star:#ffc533}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding-bottom:84px}
-header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;font-weight:700;color:var(--accent);position:sticky;top:0;z-index:2}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;font-weight:700;color:var(--accent);position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between}
+header button{border:0;background:none;color:var(--accent);padding:0;margin:-8px -8px -8px 0;width:44px;height:44px;display:grid;place-items:center}
 main{max-width:1100px;margin:auto;padding:16px}
 h2{font-size:1.25rem;margin:18px 0 10px}h3{margin:0 0 8px;font-size:1.05rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
@@ -24,7 +25,7 @@ fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 12px}
 .tag input:checked+span{background:#c0571b;border-color:#c0571b;color:#fff;text-decoration:line-through}
 .tag input:focus-visible+span{outline:2px solid var(--accent)}
 .weeknav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start}.days .card{margin:0}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px;align-items:start}.days .card{margin:0}
 .today{border:2px solid var(--accent)}
 .meal{border-top:1px solid var(--line);padding:9px 0}.card.meal{padding:12px 14px;border:1px solid var(--line)}
 .slot{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:700}
@@ -32,6 +33,7 @@ fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 12px}
 .skip .title,.skip .chip{opacity:.4;text-decoration:line-through}
 .chip{font-size:.75rem;border:1px solid var(--line);border-radius:20px;padding:2px 8px;white-space:nowrap}
 .d2{border-color:#d99a00}.d3{border-color:#c0571b}
+.chip.in{border-color:var(--accent);color:var(--accent)}.chip.out{border-color:#c0571b;color:#c0571b}
 .icon,.star{border:0;background:none;padding:6px 8px;font-size:1.05rem}
 .icon.on{background:var(--line)}.star{font-size:1.4rem;line-height:1}.star.on{color:var(--star)}
 .totals{border-top:1px solid var(--line);padding-top:8px;font-size:.8rem;color:var(--muted)}.totals span{display:block}
@@ -92,3 +94,24 @@ dialog::backdrop{background:#0008}
 #distags h4{margin:12px 0 4px;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 details.card summary{cursor:pointer;font-weight:600}
 @media print{header,nav,button,select{display:none}}
+details.card summary{padding:6px 0;list-style-position:inside}
+details.card[open] summary{margin-bottom:8px}
+.card h3,.card p,.card summary{overflow-wrap:anywhere}
+@media (max-width:640px){
+  html{-webkit-text-size-adjust:100%}
+  main{padding:12px}
+  h2{font-size:1.12rem;margin:16px 0 8px}
+  .card{padding:12px;border-radius:12px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stats b{font-size:1.15rem}
+  .primary,.card>button,details.card button,.btn{min-height:44px}
+  .primary{width:100%}
+  .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));width:100%;gap:1px;background:var(--line)}
+  .seg span{background:var(--card);border:0;padding:11px 8px}
+  .pill span{padding:11px 14px}
+  .pills{gap:6px}
+  #distags{max-height:50vh}
+  #dissearch{position:sticky;top:0}
+  .tag span{padding:7px 12px}
+  dialog{width:calc(100vw - 16px);max-height:92vh;padding:14px}
+}

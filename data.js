@@ -59,7 +59,7 @@ spinaci|Spinaci|Ortofrutta|25|3|2|0.5|||1 2 3 4 10 11 12
 broccoli|Broccoli|Ortofrutta|34|3|4|0.4|||1 2 3 4 10 11 12
 cavolfiore|Cavolfiore|Ortofrutta|28|2|3|0.3|||1 2 3 10 11 12
 verza|Verza|Ortofrutta|27|2|4|0.1|||10 11 12 1 2 3
-cappuccio|Cavolo cappuccio|Ortofrutta|25|1.3|4|0.1|
+cappuccio|Cavolo cappuccio|Ortofrutta|25|1.3|4|0.1|||10 11 12 1 2 3
 sedano|Sedano|Ortofrutta|16|0.7|3|0.2|
 zucca|Zucca|Ortofrutta|26|1|5|0.1|||1 2 9 10 11 12
 carote|Carote|Ortofrutta|40|1|8|0.2|
