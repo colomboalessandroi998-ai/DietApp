@@ -331,7 +331,6 @@ function settleDraft() { // chiamata quando si lascia la pagina del piano con un
   if (confirm('Hai un nuovo piano non ancora salvato.\n\nOK = salva il nuovo piano\nAnnulla = tieni il piano precedente')) draftSave(); else draftCancel();
 }
 /* ---------- Chi mangia (icone persone) e pasti al sacco ---------- */
-const GOOD = -7; // punteggio minimo perché un preferito sia "ben combinabile" con il resto del piano
 const fixIds = () => S.people.forEach((p, i) => { if (!p.id) p.id = 'p' + i; }); // id stabile per persona (serve a ricordare chi c'è in ogni pasto)
 const personFlags = p => new Set([...DIETS[p.diet || 'onnivoro'][1], ...(p.allerg || [])]);
 // Ricetta che mangia la persona p in questo pasto: quella del piano, quella al sacco, oppure nessuna se non c'è
@@ -349,36 +348,35 @@ function todayKeys() { // ingredienti che servono oggi (solo se oggi è nella se
   ORDER.forEach(s => { const m = plan[idx]?.[s]; S.people.forEach(p => recipeFor(m, p)?.ing.forEach(([k]) => out.add(k))); });
   return out;
 }
-// Contesto della settimana senza il pasto (xd, xs): serve a capire quanto un piatto si abbina al resto
-function planCtx(xd, xs) {
-  const ctx = { used: new Set(), cats: {}, last: '', ings: new Set(), week: {}, recent: recentIds() }, dayIngs = {};
-  let lastBefore = '';
-  (S.plans[wk()] || []).forEach((d, day) => {
-    ctx.ings = new Set();
-    ORDER.forEach(s => {
-      if (day === xd && s === xs) { lastBefore = ctx.last; return; }
-      const m = d[s], r = m && !m.skip && BYID.get(m.id);
-      if (r) note(ctx, s, r);
-    });
-    dayIngs[day] = ctx.ings;
-  });
-  ctx.ings = dayIngs[xd] || new Set(); ctx.last = lastBefore;
-  return ctx;
-}
-// Stesse penalità usate per generare il piano (ripetizioni, troppa stessa proteina, ingredienti già usati, stagione), senza il caso
-function fitScore(r, slot, day, ctx) {
-  const cat = mainProt(r), main = slot === 'p' || slot === 'd';
-  let s = -(ctx.recent.get(r.id) || 0) * 4;
-  if (ctx.used.has((slot === 'x' ? 'x:' : '') + r.id)) s -= 10;
-  if (S.prefs.season && !inSeason(r, addDays(week, day).getMonth() + 1)) s -= 12;
-  if (slot === 'x' && FRUITY.has(r.id) && (ctx.fruity || 0) >= 1) s -= 30;
-  for (const [k] of r.ing) { if (STAPLE.has(k)) continue; const n = ctx.week[k] || 0; s -= n >= 2 ? 15 : n * (main ? 6 : 3); }
-  if (main) {
-    if ((ctx.cats[cat] || 0) >= (LIMIT[cat] ?? 9)) s -= 20;
-    if (cat === ctx.last) s -= 8;
-    s -= r.ing.filter(([k]) => ctx.ings.has(k) && !['olio', 'cipolla', 'passata', 'parmigiano'].includes(k)).length * 3;
+// Un preferito va "in cima" ai cambi solo se è bilanciato con il resto della GIORNATA. Non conta se si ripete nei giorni o nella settimana.
+// Controllo: proteina e base di carboidrati diverse dall'altro pasto principale del giorno, e kcal/proteine del giorno in linea con il fabbisogno.
+const CARB = new Set(['pasta', 'pastaint', 'riso', 'risoint', 'farro', 'orzo', 'couscous', 'gnocchi', 'polenta', 'patate', 'piadina', 'tortilla', 'ravioli', 'farina']);
+function balanced(r, slot, day, only) {
+  const d = S.plans[wk()]?.[day];
+  if (!d) return true;
+  if (slot === 'p' || slot === 'd') {
+    const mine = r.ing.map(x => x[0]), cat = mainProt(r);
+    for (const s of ['p', 'd']) {
+      const o = s !== slot && d[s] && !d[s].skip && BYID.get(d[s].id);
+      if (!o) continue;
+      if (cat !== 'altro' && mainProt(o) === cat) return false; // stessa proteina a pranzo e a cena
+      if (o.ing.some(([k]) => CARB.has(k) && mine.includes(k))) return false; // stessa base di carboidrati (es. pasta due volte)
+      if (o.ing.filter(([k]) => !STAPLE.has(k) && mine.includes(k)).length >= 2) return false; // troppi ingredienti in comune
+    }
   }
-  return s;
+  const m = d[slot], who = only ? [only] : S.people.filter(p => !(m?.away || []).includes(p.id) || (m?.bag || {})[p.id] === '=');
+  const en = ORDER.filter(s => S.prefs.meals[s]), tot = en.reduce((t, s) => t + SHARE[s], 0) || 1;
+  return who.every(p => {
+    let kc = 0, pt = 0, share = 0;
+    en.forEach(s => {
+      const x = s === slot ? r : recipeFor(d[s], p);
+      if (!x) return; // pasto saltato o persona assente: non conta nel fabbisogno atteso
+      const q = portion(x, p, s);
+      kc += q.kcal; pt += q.p; share += SHARE[s] / tot;
+    });
+    const n = needs(p);
+    return kc >= .8 * n.kcal * share && kc <= 1.2 * n.kcal * share && pt >= .8 * n.prot * share;
+  });
 }
 const whoIcons = (m, s, day) => !S.people.length ? '' : `<span class="whos">${S.people.map(p => {
   const off = (m.away || []).includes(p.id);
@@ -522,9 +520,9 @@ function openRecipe(id, day, slot) {
   <p><button class="ghost" data-act="block" data-id="${esc(r.id)}">Non propormela più</button>${S.custom.some(c => c.id === r.id) ? ` <button class="ghost" data-act="delr" data-id="${esc(r.id)}">Elimina ricetta</button>` : ''}</p>`);
 }
 function openSwap(day, slot, pid) {
-  const cur = S.plans[wk()][day][slot].id, bagP = pid ? S.people.find(p => p.id === pid) : null, ctx = planCtx(day, slot), good = r => S.favs[r.id] && fitScore(r, slot, day, ctx) >= GOOD;
+  const cur = S.plans[wk()][day][slot].id, bagP = pid ? S.people.find(p => p.id === pid) : null, good = r => S.favs[r.id] && balanced(r, slot, day, bagP);
   const pool = candidates(slot, day, bagP).filter(r => r.id !== cur);
-  const top5 = pool.filter(good).map(r => [r, fitScore(r, slot, day, ctx)]).sort((a, b) => b[1] - a[1]).map(x => x[0]).slice(0, 5), chosen = new Set(top5); // in cima i preferiti, ma solo quelli che si abbinano bene al resto del piano
+  const chosen = new Set(pool.filter(good).slice(0, 5)); // in cima i preferiti, ma solo quelli bilanciati con il resto della giornata (si possono ripetere anche tutti i giorni)
   for (let i = 0; chosen.size < Math.min(10, pool.length) && i < 300; i++) chosen.add(pool[Math.random() * pool.length | 0]);
   const item = r => `<button class="choice" data-act="${pid ? 'usebag' : 'use'}" data-id="${esc(r.id)}" data-day="${day}" data-slot="${slot}" data-pid="${pid || ''}">${S.favs[r.id] ? '★ ' : ''}${esc(r.name)}<small>${r.min} min · ${DIFF[r.diff]}${seasonTag(r)}</small></button>`;
   modal(`<h2>${bagP ? `${esc(bagP.name)}: ${SLOT[slot].toLowerCase()} al sacco` : `Cambia ${SLOT[slot].toLowerCase()}`}</h2><input id="swapq" type="search" placeholder="Cerca tra tutte le ricette adatte"><div id="swaplist">${[...chosen].map(item).join('') || '<p>Nessuna alternativa compatibile.</p>'}</div>
