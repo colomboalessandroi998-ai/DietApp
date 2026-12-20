@@ -19,11 +19,33 @@ cocco|Cocco rapé|Dispensa|650|6|7|64
 fondente85|Cioccolato fondente 85%|Dispensa|600|10|20|50|S
 pizzasurg|Pizza margherita surgelata|Surgelati|250|10|31|9|GL
 basepizza|Base per pizza pronta|Frigo|270|8|54|2|G
-tortellini|Tortellini freschi di carne|Frigo|290|13|40|9|GLUM`.split('\n').forEach(l => {
+tortellini|Tortellini freschi di carne|Frigo|290|13|40|9|GLUM
+quinoa|Quinoa|Dispensa|370|14|64|6|
+patatedolci|Patate dolci|Ortofrutta|86|1.6|20|0.1|||9 10 11 12 1 2
+asparagi|Asparagi|Ortofrutta|20|2.2|4|0.1|||3 4 5 6
+vitello|Fettine di vitello|Carne e pesce|110|21|0|2.5|MR
+coniglio|Coniglio|Carne e pesce|130|21|0|5|M
+alici|Alici|Carne e pesce|96|17|0|3|F
+polpo|Polpo|Carne e pesce|82|15|2|1|K
+vongole|Vongole|Carne e pesce|72|12|2|1|K
+seitan|Seitan|Frigo|130|24|4|2|G
+tempeh|Tempeh|Frigo|190|19|9|11|S
+gorgonzola|Gorgonzola|Salumi e formaggi|330|19|0|27|L
+pecorino|Pecorino|Salumi e formaggi|390|26|0|31|L
+mascarpone|Mascarpone|Frigo|430|4|4|44|L
+noodles|Noodles di riso|Dispensa|360|6|80|0.6|
+edamame|Edamame surgelati|Surgelati|120|11|9|5|S
+melone|Melone|Ortofrutta|34|0.8|8|0.2|||6 7 8 9
+uva|Uva|Ortofrutta|67|0.6|17|0.4|||8 9 10
+cachi|Cachi|Ortofrutta|70|0.6|18|0.2|||10 11 12
+prosciuttocrudo|Prosciutto crudo|Salumi e formaggi|250|26|0|16|MP
+speck|Speck|Salumi e formaggi|290|28|0|20|MP
+farinaceci|Farina di ceci|Dispensa|380|22|50|6|
+uvetta|Uvetta|Dispensa|300|3|79|0.5|`.split('\n').forEach(l => {
   const [k, n, cat, kcal, p, c, f, flags = '', pz = '', mesi = ''] = l.split('|');
   ING[k] = { n, cat, kcal: +kcal, p: +p, c: +c, f: +f, flags, pz: +pz || 0, mesi: mesi ? mesi.split(' ').map(Number) : null };
 });
-const EXTRA_PROT = ['salmoneaf', 'platessa', 'macinatotacchino', 'scamorza', 'stracchino', 'skyr', 'budinopro'];
+const EXTRA_PROT = ['salmoneaf', 'platessa', 'macinatotacchino', 'scamorza', 'stracchino', 'skyr', 'budinopro', 'vitello', 'coniglio', 'alici', 'polpo', 'vongole', 'seitan', 'edamame', 'prosciuttocrudo', 'speck'];
 
 const BASE2 = `spaghetti-aglio|Spaghetti aglio, olio e zucchine|p|20|1|pasta:80,olio:12,zucchine:150,parmigiano:8|Lessa gli spaghetti al dente.;Rosola in padella olio e aglio e aggiungi le zucchine a rondelle.;Salta la pasta nel condimento con un mestolo di acqua di cottura.
 penne-pesto-pollo|Penne al pesto con pollo e pomodorini|p|25|1|pasta:80,pesto:25,pollo:100,pomodoro:100|Lessa la pasta.;Rosola il pollo a striscioline in padella.;Unisci pasta, pollo e pomodorini tagliati e condisci con il pesto.
@@ -213,4 +235,85 @@ mela-burro-arachidi|Mela e burro di arachidi|s|2|1|mela:150,burroarachidi:15|Tag
 yogurt-mela-avena|Yogurt, mela e avena|s|3|1|yogurt:150,mela:120,avena:15|Taglia la mela a cubetti.;Uniscila allo yogurt e completa con l'avena.
 gallette-avocado-tonno|Gallette con avocado e tonno|s|5|1|gallette:20,avocado:40,tonno:30|Schiaccia l'avocado e spalmalo sulle gallette.;Completa con il tonno.
 crumble-mele|Crumble di mele|x|35|2|mela:150,avena:25,miele:10,noci:8|Taglia le mele a pezzetti e disponile in una pirofila.;Mescola avena, miele e noci tritate e sbriciola sopra.;Cuoci in forno a 180 °C per 25 minuti.
-torta-carote-mandorle|Torta di carote e mandorle|x|50|3|carote:60,mandorle:25,uova:25,zucchero:15,farina:15|Frulla le carote con le mandorle.;Sbatti uova e zucchero, unisci il composto e la farina con un cucchiaino di lievito.;Cuoci in forno a 180 °C per 35 minuti.`;
+torta-carote-mandorle|Torta di carote e mandorle|x|50|3|carote:60,mandorle:25,uova:25,zucchero:15,farina:15|Frulla le carote con le mandorle.;Sbatti uova e zucchero, unisci il composto e la farina con un cucchiaino di lievito.;Cuoci in forno a 180 °C per 35 minuti.
+n-porridge-pera-mandorle|Porridge pera e mandorle|c|10|1|avena:50,latte:200,pera:120,mandorle:10|Cuoci l'avena nel latte per 5 minuti mescolando.;Aggiungi la pera a cubetti e le mandorle.
+n-porridge-soia-frutti|Porridge di soia e frutti di bosco|c|10|1|avena:50,bevsoia:200,frutti:80,semi:8|Cuoci l'avena nella bevanda di soia per 5 minuti mescolando.;Completa con i frutti di bosco e i semi.
+n-overnight-yogurt-mela|Overnight oats con yogurt e mela|c|5|1|avena:45,yogurt:100,latte:100,mela:100,noci:8|La sera prima mescola avena, yogurt e latte in un barattolo e lascia in frigo.;Al mattino completa con la mela a cubetti e le noci.
+n-pane-ricotta-pera|Pane, ricotta e pera|c|5|1|pane:60,ricotta:60,pera:120,miele:8|Tosta il pane e spalma la ricotta.;Completa con la pera a fettine e il miele.
+n-toast-avocado-salmone|Toast con avocado e salmone affumicato|c|8|1|pane:60,avocado:50,salmoneaf:40|Tosta il pane.;Schiaccia l'avocado e spalmalo sul pane.;Completa con il salmone.
+n-uova-strapazzate-pomodorini|Uova strapazzate con pomodorini e pane|c|10|1|uova:110,pomodoro:80,pane:60,olio:3|Strapazza le uova in padella con poco olio.;Servi con i pomodorini e il pane tostato.
+n-yogurt-cachi-noci|Yogurt con cachi e noci|c|3|1|yogurt:170,cachi:120,noci:10|Versa lo yogurt in una ciotola.;Aggiungi il cachi a cucchiaiate e le noci spezzate.
+n-fette-ricotta-marmellata|Fette biscottate, ricotta e marmellata|c|5|1|fette:40,ricotta:60,marmellata:20,kiwi:100|Spalma ricotta e marmellata sulle fette biscottate.;Servi con il kiwi.
+n-pancake-avena-yogurt|Pancake di avena e yogurt|c|15|1|avena:50,yogurt:80,uova:55,miele:8|Frulla avena, yogurt e uovo.;Cuoci piccoli pancake in padella antiaderente, 2 minuti per lato.;Servi con il miele.
+n-smoothie-bowl-banana-spinaci|Smoothie bowl banana e spinaci|c|8|1|banana:100,spinaci:40,yogurt:120,avena:25,semi:8|Frulla banana, spinaci e yogurt.;Versa in una ciotola e completa con avena e semi.
+n-latte-fette-banana|Latte, fette biscottate e banana|c|5|1|latte:200,fette:40,banana:100,miele:5|Scalda il latte.;Servi con le fette biscottate, il miele e la banana.
+n-skyr-pesca-avena|Skyr, pesca e avena|c|3|1|skyr:150,pesca:120,avena:30,mandorle:8|Metti lo skyr in una ciotola.;Aggiungi la pesca a cubetti, l'avena e le mandorle.
+n-bevsoia-avena-cacao|Bevanda di soia, avena e cacao|c|5|1|bevsoia:200,avena:50,cacao:5,banana:80|Scalda la bevanda di soia con il cacao.;Unisci l'avena e servi con la banana.
+n-pane-hummus-uovo|Pane, hummus e uovo|c|10|1|pane:60,hummus:30,uova:55,pomodoro:60|Rassoda l'uovo per 9 minuti.;Tosta il pane e spalma l'hummus.;Completa con uovo e pomodoro a fettine.
+n-crepes-banana|Crêpes alla banana|c|20|2|farina:40,uova:55,latte:100,banana:100,cioccolato:8|Sbatti farina, uova e latte.;Cuoci le crêpes in padella antiaderente.;Farciscile con la banana e il cioccolato a scaglie.
+n-muffin-avena-mela|Muffin avena e mela|c|30|2|avena:40,uova:30,mela:100,yogurt:40,miele:8|Mescola avena, uovo, yogurt e miele con la mela a cubetti.;Versa negli stampini e cuoci in forno a 180 °C per 20 minuti.
+n-pane-ricotta-prosciutto|Pane, ricotta e prosciutto cotto|c|5|1|pane:60,ricotta:50,prosciutto:30,pomodoro:60|Tosta il pane e spalma la ricotta.;Completa con prosciutto e pomodoro.
+n-yogurtsoia-avena-banana|Yogurt di soia, avena e banana|c|3|1|yogurtsoia:200,avena:35,banana:100,semi:8|Versa lo yogurt in una ciotola.;Aggiungi avena, banana a rondelle e semi.
+n-porridge-uvetta-noci|Porridge con uvetta e noci|c|10|1|avena:50,latte:200,uvetta:15,noci:10|Cuoci l'avena nel latte per 5 minuti.;Completa con uvetta e noci.
+n-toast-ricotta-marmellata|Toast dolce con ricotta e marmellata|c|5|1|pane:60,ricotta:50,marmellata:20,mela:100|Tosta il pane.;Spalma ricotta e marmellata.;Servi con la mela.
+n-pane-arachidi-mela|Pane, burro di arachidi e mela|c|5|1|pane:60,burroarachidi:15,mela:120,latte:150|Tosta il pane e spalma il burro di arachidi.;Servi con la mela a fettine e il latte.
+n-frittata-dolce-banana|Frittata dolce alla banana|c|10|1|uova:110,banana:100,avena:20,cacao:3|Schiaccia la banana e mescola con uova, avena e cacao.;Cuoci in padella antiaderente 3 minuti per lato.
+n-skyr-bowl-kiwi|Skyr bowl con kiwi e semi|c|3|1|skyr:150,kiwi:100,semi:10,avena:25|Metti lo skyr in una ciotola.;Aggiungi kiwi a pezzetti, avena e semi.
+n-pane-fiocchi-pomodoro|Pane, fiocchi di latte e pomodoro|c|5|1|pane:60,fiocchi:100,pomodoro:80,olio:3|Tosta il pane.;Completa con fiocchi di latte, pomodoro a fettine e un filo d'olio.
+n-latte-gallette-marmellata|Latte e gallette con marmellata|c|3|1|latte:200,gallette:30,marmellata:20|Scalda il latte.;Spalma la marmellata sulle gallette e servi.
+n-melone-crudo|Melone e prosciutto crudo|s|3|1|melone:200,prosciuttocrudo:30|Taglia il melone a spicchi.;Servi con il prosciutto crudo.
+n-uva-noci|Uva e noci|s|2|1|uva:120,noci:12|Lava l'uva e servila con le noci.
+n-cachi-yogurt|Cachi e yogurt|s|3|1|cachi:150,yogurt:100|Servi il cachi a cucchiaiate con lo yogurt.
+n-pera-grana|Pera e scaglie di grana|s|3|1|pera:150,parmigiano:20|Taglia la pera a spicchi.;Servi con le scaglie di parmigiano.
+n-carote-salsa-yogurt|Carote con salsa allo yogurt|s|5|1|carote:150,yogurt:60,limone:5|Taglia le carote a bastoncini.;Mescola yogurt e limone per la salsa.
+n-sedano-arachidi|Sedano e burro di arachidi|s|3|1|sedano:120,burroarachidi:15|Taglia il sedano a bastoncini.;Servi con il burro di arachidi.
+n-pomodorini-mozzarella|Pomodorini e mozzarella|s|3|1|pomodoro:120,mozzarella:50,olio:3|Taglia pomodorini e mozzarella.;Condisci con un filo d'olio.
+n-bresaola-fiocchi|Bresaola e fiocchi di latte|s|3|1|bresaola:40,fiocchi:80,cetrioli:80|Servi la bresaola con i fiocchi di latte e i cetrioli a fette.
+n-edamame|Edamame al vapore|s|8|1|edamame:120,salsasoia:3|Cuoci gli edamame in acqua bollente per 5 minuti.;Scolali e condisci con la salsa di soia.
+n-ceci-croccanti|Ceci croccanti al forno|s|25|1|ceci:120,olio:4|Asciuga bene i ceci e condiscili con olio e spezie.;Cuoci in forno a 200 °C per 20 minuti.
+n-gallette-ricotta-miele|Gallette con ricotta e miele|s|3|1|gallette:20,ricotta:60,miele:5|Spalma la ricotta sulle gallette.;Completa con un filo di miele.
+n-mela-skyr|Mela e skyr|s|3|1|mela:120,skyr:120|Taglia la mela a cubetti.;Servila con lo skyr.
+n-banana-yogurt-semi|Banana, yogurt e semi|s|3|1|banana:100,yogurt:100,semi:8|Taglia la banana a rondelle.;Uniscila allo yogurt e completa con i semi.
+n-frutta-secca-uvetta|Mix di frutta secca e uvetta|s|1|1|mandorle:10,noci:10,uvetta:15|Mescola mandorle, noci e uvetta e servi.
+n-kiwi-ricotta|Kiwi e ricotta|s|3|1|kiwi:160,ricotta:60|Sbuccia i kiwi e servili con la ricotta.
+n-peperoni-hummus|Peperoni crudi e hummus|s|5|1|peperoni:150,hummus:40|Taglia i peperoni a strisce.;Servi con l'hummus.
+n-tonno-gallette|Tonno e gallette di riso|s|3|1|tonno:50,gallette:20,cetrioli:60|Servi il tonno sgocciolato sulle gallette con i cetrioli a fette.
+n-crostino-ricotta-pomodoro|Crostino ricotta e pomodoro|s|5|1|pane:40,ricotta:50,pomodoro:60|Tosta il pane.;Spalma la ricotta e aggiungi il pomodoro a fettine.
+n-finocchi-grana|Finocchi crudi e grana|s|5|1|finocchi:150,parmigiano:15,limone:5|Affetta i finocchi sottili.;Condisci con limone e scaglie di grana.
+n-arancia-mandorle|Arancia e mandorle|s|2|1|arancia:200,mandorle:12|Sbuccia l'arancia e servi con le mandorle.
+n-budino-pro-kiwi|Budino proteico e kiwi|s|2|1|budinopro:200,kiwi:80|Servi il budino freddo con il kiwi a pezzetti.
+n-skyr-uvetta-noci|Skyr, uvetta e noci|s|2|1|skyr:150,uvetta:12,noci:8|Metti lo skyr in una coppetta.;Completa con uvetta e noci.
+n-pane-avocado-pomodoro|Pane, avocado e pomodoro|s|5|1|pane:40,avocado:40,pomodoro:60|Tosta il pane.;Schiaccia l'avocado, spalmalo e aggiungi il pomodoro.
+n-cetrioli-feta|Cetrioli e feta|s|4|1|cetrioli:150,feta:40,olive:8|Taglia i cetrioli a cubetti.;Aggiungi feta e olive.
+n-pesca-ricotta|Pesca e ricotta|s|3|1|pesca:150,ricotta:60|Taglia la pesca a spicchi.;Servi con la ricotta.
+n-tiramisu-mascarpone-light|Tiramisù light al mascarpone|x|25|2|savoiardi:25,mascarpone:30,yogurt:60,cacao:4,zucchero:5|Lavora mascarpone, yogurt e zucchero.;Inzuppa i savoiardi nel caffè.;Alterna savoiardi e crema e completa con il cacao.
+n-panna-cotta-yogurt|Panna cotta allo yogurt|x|15|2|yogurt:120,latte:60,zucchero:10,frutti:50|Scalda il latte con lo zucchero e un foglio di colla di pesce ammollato.;Unisci lo yogurt e versa negli stampini.;Raffredda 4 ore e servi con i frutti di bosco.
+n-crema-pasticcera-frutti|Crema pasticcera leggera con frutti|x|15|2|latte:150,uova:25,zucchero:12,maizena:10,frutti:60|Sbatti uovo, zucchero e maizena.;Unisci il latte caldo e cuoci mescolando finché si addensa.;Servi con i frutti di bosco.
+n-clafoutis-pere|Clafoutis alle pere|x|40|2|pera:150,uova:40,latte:60,farina:20,zucchero:12|Sbatti uova, latte, farina e zucchero.;Disponi le pere a fettine in una teglia e versa la pastella.;Cuoci in forno a 180 °C per 30 minuti.
+n-torta-banana-avena|Torta banana e avena|x|40|2|banana:120,avena:40,uova:30,miele:10,noci:8|Schiaccia la banana e mescola con uova, avena e miele.;Aggiungi le noci e versa in uno stampo.;Cuoci in forno a 180 °C per 30 minuti.
+n-torta-ricotta-cacao|Torta ricotta e cacao|x|50|3|ricotta:100,uova:40,cacao:8,zucchero:15,farina:15|Lavora la ricotta con zucchero, uova e cacao.;Unisci la farina.;Cuoci in forno a 170 °C per 35 minuti.
+n-biscotti-yogurt-limone|Biscotti allo yogurt e limone|x|25|2|farina:35,yogurt:30,zucchero:12,limone:10,olio:5|Mescola tutti gli ingredienti con la scorza di limone.;Forma i biscotti e cuoci in forno a 180 °C per 12 minuti.
+n-pere-cioccolato|Pere al cioccolato|x|20|1|pera:170,cioccolato:15|Cuoci le pere a pezzi in poca acqua per 10 minuti.;Servi con il cioccolato fuso.
+n-mele-ricotta-forno|Mele al forno con ricotta|x|30|1|mela:170,ricotta:50,miele:8,uvetta:10|Svuota le mele e riempile con ricotta, uvetta e miele.;Cuoci in forno a 180 °C per 25 minuti.
+n-gelato-yogurt-frutti|Gelato di yogurt e frutti di bosco|x|5|1|yogurt:120,frutti:100,miele:8|Frulla yogurt, frutti di bosco congelati e miele.;Servi subito.
+n-sorbetto-fragole|Sorbetto veloce alle fragole|x|5|1|fragole:150,banana:60|Congela fragole e banana.;Frulla fino a ottenere una crema.
+n-budino-vaniglia|Budino alla vaniglia|x|15|2|latte:150,maizena:12,zucchero:15,uova:20|Sbatti uovo, zucchero e maizena.;Unisci il latte caldo e cuoci mescolando finché si addensa.;Versa in una coppetta e raffredda.
+n-ciambellone|Ciambellone allo yogurt|x|50|3|farina:40,yogurt:50,uova:25,zucchero:15,olio:5|Sbatti uova e zucchero, unisci yogurt, olio e farina con un cucchiaino di lievito.;Cuoci in forno a 180 °C per 35 minuti.
+n-biscotti-cocco-miele|Biscotti al cocco e miele|x|20|1|cocco:15,avena:20,miele:10,uova:20|Mescola tutti gli ingredienti.;Forma i biscotti e cuoci in forno a 180 °C per 12 minuti.
+n-semifreddo-ricotta-cacao|Semifreddo di ricotta e cacao|x|10|2|ricotta:100,cacao:5,miele:10,fondente85:8|Lavora la ricotta con cacao e miele.;Aggiungi il cioccolato a pezzetti e lascia in freezer 3 ore.
+n-macedonia-yogurt|Macedonia con yogurt|x|10|1|mela:80,pera:80,kiwi:60,arancia:80,yogurt:80|Taglia la frutta a pezzetti.;Servi con lo yogurt.
+n-mousse-mascarpone-frutti|Mousse di mascarpone e frutti di bosco|x|10|1|mascarpone:40,yogurt:80,frutti:80,miele:6|Lavora mascarpone, yogurt e miele.;Servi con i frutti di bosco.
+n-torta-cioccolato-mandorle|Torta al cioccolato e mandorle|x|45|3|fondente85:20,mandorle:25,uova:30,zucchero:15|Sciogli il cioccolato.;Mescola con mandorle tritate, tuorli e zucchero.;Incorpora gli albumi montati e cuoci in forno a 170 °C per 30 minuti.
+n-pancake-ricotta-frutti|Pancake di ricotta e frutti di bosco|x|20|2|ricotta:80,uova:55,farina:25,frutti:60|Mescola ricotta, uova e farina.;Cuoci piccoli pancake in padella 2 minuti per lato.;Servi con i frutti di bosco.
+n-biscotti-mandorle-croccanti|Biscotti alle mandorle croccanti|x|35|2|farina:25,mandorle:20,uova:20,zucchero:12|Mescola tutti gli ingredienti e forma un filoncino.;Cuoci in forno a 180 °C per 20 minuti, taglia a fette e tosta altri 10 minuti.
+n-yogurt-cacao-datteri|Yogurt cacao e datteri|xs|3|1|yogurt:150,cacao:4,datteri:25|Mescola lo yogurt con il cacao.;Completa con i datteri a pezzetti.
+n-fragole-limone|Fragole al limone|x|5|1|fragole:200,limone:10,zucchero:5|Taglia le fragole.;Condisci con succo di limone e zucchero e lascia riposare 10 minuti.
+n-pesche-forno-mandorle|Pesche al forno con mandorle|x|25|1|pesca:170,mandorle:12,miele:8|Taglia le pesche a metà e togli il nocciolo.;Completa con mandorle e miele.;Cuoci in forno a 180 °C per 20 minuti.
+n-mousse-cachi-yogurt|Mousse di cachi e yogurt|x|10|1|cachi:150,yogurt:80,cacao:3|Frulla il cachi con lo yogurt.;Servi con una spolverata di cacao.
+n-torta-pera-cioccolato|Torta pera e cioccolato|x|50|3|pera:100,fondente85:15,farina:30,uova:25,zucchero:12|Sbatti uova e zucchero, unisci la farina con un cucchiaino di lievito.;Aggiungi pera a cubetti e cioccolato a pezzetti.;Cuoci in forno a 180 °C per 35 minuti.
+n-biscotto-proteico-cacao|Biscotto proteico al cacao|xs|20|1|proteine:15,avena:20,cacao:4,banana:50|Schiaccia la banana e mescola con gli altri ingredienti.;Forma un biscotto e cuoci in forno a 180 °C per 12 minuti.
+n-frozen-yogurt-fragole|Frozen yogurt alle fragole|x|5|1|yogurt:150,fragole:100,miele:8|Congela le fragole.;Frulla con yogurt e miele.
+n-crema-ricotta-limone|Crema di ricotta al limone|x|8|1|ricotta:100,limone:10,miele:10,biscotti:15|Lavora la ricotta con limone e miele.;Servi con i biscotti sbriciolati.
+n-banana-split-light|Banana split light|x|8|1|banana:120,yogurt:60,cioccolato:10,mandorle:6|Taglia la banana per il lungo.;Completa con yogurt, cioccolato fuso e mandorle.
+n-budino-pro-cacao-banana|Budino proteico al cacao con banana|xs|3|1|budinopro:200,cacao:3,banana:60|Spolvera il budino con il cacao.;Servi con la banana a rondelle.
+n-crumble-pesche|Crumble di pesche|x|30|2|pesca:150,avena:25,miele:10,mandorle:8|Taglia le pesche a pezzetti in una pirofila.;Mescola avena, miele e mandorle e sbriciola sopra.;Cuoci in forno a 180 °C per 20 minuti.`;
