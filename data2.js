@@ -156,4 +156,13 @@ datteri-mandorle|Datteri e mandorle|s|2|1|datteri:30,mandorle:15|Servi i datteri
 banana-burro-arachidi|Banana e burro di arachidi|s|3|1|banana:100,burroarachidi:15|Taglia la banana a rondelle.;Servi con il burro di arachidi.
 uova-sode-cetrioli|Uova sode e cetrioli|s|10|1|uova:110,cetrioli:100|Rassoda le uova per 9 minuti.;Servi con i cetrioli a fette.
 tonno-cetrioli-olive|Tonno, cetrioli e olive|s|3|1|tonno:60,cetrioli:100,olive:10|Taglia i cetrioli a fette.;Servi con tonno e olive.
-gallette-hummus|Gallette di riso con hummus|s|3|1|gallette:20,hummus:40|Spalma l'hummus sulle gallette.`;
+gallette-hummus|Gallette di riso con hummus|s|3|1|gallette:20,hummus:40|Spalma l'hummus sulle gallette.
+riso-latte-vaniglia|Riso al latte alla vaniglia|x|25|1|riso:35,latte:200,zucchero:10|Cuoci il riso nel latte a fuoco basso per 20 minuti mescolando.;Aggiungi lo zucchero e lascia raffreddare.
+budino-riso-vaniglia|Budino di riso alla vaniglia|xs|25|1|riso:35,bevriso:200,zucchero:10|Cuoci il riso nella bevanda di riso a fuoco basso per 20 minuti mescolando.;Aggiungi lo zucchero e raffredda in una coppetta.
+banana-forno-mandorle|Banana al forno con mandorle e miele|x|20|1|banana:130,mandorle:10,miele:8|Incidi la banana senza togliere la buccia.;Cuocila in forno a 180 °C per 15 minuti.;Aprila e completa con mandorle e miele.
+pere-cotte-noci|Pere cotte con miele e noci|x|25|1|pera:170,miele:8,noci:8|Taglia le pere a metà e togli il torsolo.;Cuocile in forno a 180 °C per 20 minuti.;Completa con miele e noci tritate.
+yogurtsoia-mandorle-miele|Yogurt di soia con mandorle e miele|xs|2|1|yogurtsoia:150,mandorle:10,miele:8|Versa lo yogurt in una coppetta.;Completa con mandorle e miele.
+skyr-miele-mandorle|Skyr con miele e mandorle|xs|2|1|skyr:150,miele:8,mandorle:10|Versa lo skyr in una coppetta.;Completa con miele e mandorle.
+biscotti-avena-banana-mandorle|Biscotti avena, banana e mandorle|x|25|1|avena:35,banana:80,mandorle:10|Schiaccia la banana e mescola con avena e mandorle tritate.;Forma i biscotti e cuoci in forno a 180 °C per 15 minuti.
+polenta-dolce-miele|Polenta dolce al miele|x|20|1|polenta:40,bevriso:150,miele:12|Cuoci la polenta nella bevanda di riso mescolando.;Completa con il miele e servi calda.
+gallette-arachidi-miele|Gallette di riso con burro di arachidi e miele|xs|3|1|gallette:20,burroarachidi:15,miele:5|Spalma il burro di arachidi sulle gallette.;Completa con un filo di miele.`;

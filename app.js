@@ -6,9 +6,27 @@ const SHARE = { c: .22, p: .36, s: .10, d: .32, x: .08 };
 const DAYS = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
 const DIFF = ['', 'Facile', 'Media', 'Impegnativa'];
 const DIETS = { onnivoro: ['Onnivora', ''], pesce: ['Pescetariana', 'MP'], veg: ['Vegetariana', 'MPFK'], vegan: ['Vegana', 'MPFKLUH'] };
-const ALLERG = { G: 'Glutine', L: 'Latte (allergia: niente latticini)', D: 'Lattosio (intolleranza: uso prodotti senza lattosio)', U: 'Uova', N: 'Frutta a guscio', A: 'Arachidi', S: 'Soia', E: 'Sesamo', F: 'Pesce', K: 'Molluschi e crostacei' };
+const ALLERG = { G: 'Glutine', L: 'Latte (allergia: niente latticini)', D: 'Lattosio (intolleranza: uso prodotti senza lattosio)', U: 'Uova', N: 'Frutta a guscio', A: 'Arachidi', S: 'Soia', E: 'Sesamo', F: 'Pesce', K: 'Molluschi e crostacei', Y: 'Reflusso / acidità (evito cibi acidi e irritanti)' };
 const ACT = { 1.2: 'Sedentario', 1.375: 'Leggero (1-3 allenamenti)', 1.55: 'Moderato (3-5 allenamenti)', 1.725: 'Intenso (6-7 allenamenti)' };
 const GOALS = { dimagrire: 'Dimagrire', mantenere: 'Mantenermi', massa: 'Mettere massa muscolare' };
+const SLOTI = { c: '🥐', p: '🍝', s: '🍎', d: '🍽️', x: '🍰' };
+// Reflusso (flag Y): niente pomodoro, agrumi, kiwi, frutti di bosco, cipolla, cioccolato/cacao, curry e pesto
+['pomodoro', 'passata', 'limone', 'arancia', 'kiwi', 'fragole', 'frutti', 'cipolla', 'cioccolato', 'cacao', 'fondente85', 'curry', 'pesto'].forEach(k => { if (ING[k] && !ING[k].flags.includes('Y')) ING[k].flags += 'Y'; });
+// Liquidi: in ricetta e nella spesa si mostrano in ml (valore = densità rispetto all'acqua)
+const LIQ = { latte: 1, bevsoia: 1, bevriso: 1, passata: 1, brodo: 1, salsasoia: 1, olio: .92 };
+const gnum = v => v < 1 ? v.toFixed(1).replace('.', ',') : Math.round(v >= 50 ? Math.round(v / 5) * 5 : v);
+const frac = n => { const w = Math.floor(n); return (w ? w : '') + (n - w >= .5 ? '½' : '') || '0'; };
+function amount(k, g) {
+  const i = ING[k];
+  if (LIQ[k]) {
+    const v = g / LIQ[k];
+    let s = `${gnum(v)} ml`;
+    if (k === 'olio' && v >= 4) { const t = Math.round(v / 15 * 2) / 2; if (t >= .5) s += ` (≈ ${frac(t)} ${t <= 1 ? 'cucchiaio' : 'cucchiai'})`; }
+    return s;
+  }
+  if (i.pz) { const n = Math.round(g / i.pz * 2) / 2; if (n >= .5) return `${frac(n)} pz · ${gnum(g)} g`; }
+  return `${gnum(g)} g`;
+}
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -133,7 +151,7 @@ const STAPLE = new Set(['olio', 'cipolla', 'passata', 'parmigiano', 'pane', 'pas
 const LF = new Set(['latte', 'yogurt', 'ricotta', 'mozzarella', 'fiocchi', 'scamorza', 'stracchino', 'skyr', 'budinopro', 'gelatopro', 'proteine']); // prodotti che esistono anche senza lattosio
 const lactoseFree = () => S.people.some(p => (p.allerg || []).includes('D'));
 const iname = k => ING[k].n + (lactoseFree() && LF.has(k) ? ' (senza lattosio)' : '');
-const FRUITY = new Set(['mela-forno', 'banana-cioccolato', 'frutti-ricotta']);
+const FRUITY = new Set(['mela-forno', 'banana-cioccolato', 'frutti-ricotta', 'banana-forno-mandorle', 'pere-cotte-noci']);
 const LIMIT = { 'salumi': 1, 'carne rossa': 2, 'carne bianca': 3, 'pesce': 4, 'uova': 3, 'latticini': 3, 'legumi': 6 };
 
 /* ---------- Settimane e piano ---------- */
@@ -224,22 +242,29 @@ function viewPeople() {
     const n = needs(p);
     return `<article class="card"><h3>${esc(p.name)}</h3><p class="muted">${p.age} anni · ${p.height} cm · ${p.weight} kg · ${GOALS[p.goal]} · dieta ${DIETS[p.diet][0].toLowerCase()}</p>
       <div class="stats"><div><b>${n.kcal}</b>kcal al giorno</div><div><b>${n.prot} g</b>proteine</div><div><b>${n.bmi.toFixed(1)}</b>IMC</div></div>
-      ${n.note ? `<p class="warn">${n.note}</p>` : ''}<button data-act="edit" data-i="${i}">Modifica</button> <button class="ghost" data-act="delp" data-i="${i}">Elimina</button></article>`;
+      ${n.note ? `<p class="warn">${n.note}</p>` : ''}${(p.allerg || []).includes('Y') ? '<p class="muted small">🔥 Reflusso: evito pomodoro, agrumi, kiwi, frutti di bosco, cipolla, cioccolato e cacao, curry e pesto. Aiuta anche: pasti piccoli, non sdraiarsi subito dopo mangiare. Se i sintomi persistono parlane con il medico.</p>' : ''}<button data-act="edit" data-i="${i}">Modifica</button> <button class="ghost" data-act="delp" data-i="${i}">Elimina</button></article>`;
   }).join('');
   const pr = S.prefs;
-  const mins = { 15: '15 minuti', 25: '25 minuti', 40: '40 minuti', 60: '1 ora', 180: 'Senza limiti' }, diffs = { 1: 'Solo facili', 2: 'Fino a medie', 3: 'Anche impegnative' };
+  const mins = { 15: '15 min', 25: '25 min', 40: '40 min', 60: '1 ora', 180: 'Illimitato' }, diffs = { 1: 'Facile', 2: 'Media', 3: 'Anche difficile' };
+  const seg = (name, o, sel) => `<div class="seg">${Object.entries(o).map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}"${+v === +sel ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`;
+  const cats = {};
+  Object.entries(ING).forEach(([k, i]) => (cats[i.cat] ||= []).push([k, i]));
+  const dis = Object.keys(cats).sort().map(c => `<div class="cat"><h4>${c}</h4><div class="tags">${cats[c].sort((a, b) => a[1].n.localeCompare(b[1].n)).map(([k, i]) => `<label class="tag"><input type="checkbox" name="dis" value="${k}"${pr.disliked.includes(k) ? ' checked' : ''}><span>${i.n}</span></label>`).join('')}</div></div>`).join('');
   return `<h2>Chi segue la dieta <span class="muted">(${S.people.length})</span></h2>${cards || '<p>Aggiungi la prima persona per creare il piano.</p>'}
   <button class="primary" data-act="edit" data-i="-1">+ Aggiungi persona</button>
-  <h2>Personalizza il piano</h2><form id="prefs" class="card">
-  <fieldset><legend>Pasti da pianificare</legend>${ORDER.map(k => `<label class="check"><input type="checkbox" name="meal" value="${k}"${pr.meals[k] ? ' checked' : ''}> ${SLOT[k]}</label>`).join('')}</fieldset>
-  <div class="grid"><label>Tempo nei feriali<select name="wMin">${opts(mins, pr.wMin)}</select></label><label>Difficoltà nei feriali<select name="wDiff">${opts(diffs, pr.wDiff)}</select></label>
-  <label>Tempo nel weekend<select name="eMin">${opts(mins, pr.eMin)}</select></label><label>Difficoltà nel weekend<select name="eDiff">${opts(diffs, pr.eDiff)}</select></label></div>
-  <label class="check"><input type="checkbox" name="season"${pr.season ? ' checked' : ''}> Preferisci frutta e verdura di stagione</label>
-  <details${pr.disliked.length ? ' open' : ''}><summary>Ingredienti che non volete (${pr.disliked.length})</summary><div class="tags">${Object.entries(ING).sort((a, b) => a[1].n.localeCompare(b[1].n)).map(([k, i]) => `<label class="tag"><input type="checkbox" name="dis" value="${k}"${pr.disliked.includes(k) ? ' checked' : ''}><span>${i.n}</span></label>`).join('')}</div></details>
+  <h2>Personalizza il piano</h2><form id="prefs">
+  <section class="card pref"><h3>🍴 Pasti del giorno</h3><p class="muted small">Tocca per attivare o disattivare. Il fabbisogno viene diviso tra i pasti scelti.</p>
+  <div class="pills">${ORDER.map(k => `<label class="pill"><input type="checkbox" name="meal" value="${k}"${pr.meals[k] ? ' checked' : ''}><span><i>${SLOTI[k]}</i>${SLOT[k]}</span></label>`).join('')}</div></section>
+  <section class="card pref"><h3>⏱ Tempo e difficoltà</h3>
+  <h4>🗓 Lunedì – venerdì</h4><p class="lbl">Tempo massimo</p>${seg('wMin', mins, pr.wMin)}<p class="lbl">Difficoltà</p>${seg('wDiff', diffs, pr.wDiff)}
+  <h4>🏖 Sabato e domenica</h4><p class="lbl">Tempo massimo</p>${seg('eMin', mins, pr.eMin)}<p class="lbl">Difficoltà</p>${seg('eDiff', diffs, pr.eDiff)}</section>
+  <section class="card pref"><label class="switch"><input type="checkbox" name="season"${pr.season ? ' checked' : ''}><span class="sw"></span><span><b>🌿 Frutta e verdura di stagione</b><small>Preferisco i prodotti del mese</small></span></label></section>
+  <section class="card pref"><h3>🚫 Ingredienti da evitare <span class="badge" id="discount">${pr.disliked.length}</span></h3><p class="muted small">Tocca per escluderli dal piano. Allergie, intolleranze e reflusso si impostano nella scheda della persona.</p>
+  <input type="search" id="dissearch" placeholder="Cerca un ingrediente…" autocomplete="off"><div id="distags">${dis}</div></section>
   ${pr.blocked.length ? `<p><button type="button" class="ghost" data-act="unblock">Ripristina le ${pr.blocked.length} ricette escluse</button></p>` : ''}</form>
   <h2>Sincronizzazione tra dispositivi</h2>${syncHtml()}
-  <h2>I tuoi dati</h2><div class="card"><p class="muted">Restano solo su questo dispositivo. Fai un backup ogni tanto, o per passarli al telefono.</p>
-  <button data-act="export">Esporta backup</button> <label class="btn">Importa backup<input type="file" id="import" accept=".json" hidden></label></div>
+  <details class="card"><summary>💾 Backup manuale (facoltativo)</summary><p class="muted small">${typeof sync !== 'undefined' && sync ? 'I dati sono già salvati su GitHub e sincronizzati: questo è solo una copia di sicurezza in più.' : 'Senza sincronizzazione i dati restano solo su questo dispositivo: fai ogni tanto un backup.'}</p>
+  <button data-act="export">Esporta backup</button> <label class="btn">Importa backup<input type="file" id="import" accept=".json" hidden></label></details>
   <p class="muted small">Le stime (formula di Mifflin-St Jeor) sono indicative e non sostituiscono medico o nutrizionista, soprattutto in gravidanza, allattamento, con patologie o disturbi alimentari. Per le allergie controlla sempre le etichette.</p>`;
 }
 
@@ -288,6 +313,7 @@ function shopping() {
 function qty(k, g) {
   const i = ING[k];
   if (i.pz) { const n = Math.ceil(g / i.pz - .15) || 1; return `${n} pz`; }
+  if (LIQ[k]) { const v = g / LIQ[k], r = v < 100 ? Math.ceil(v / 5) * 5 : Math.ceil(v / 10) * 10; return r >= 1000 ? `${(r / 1000).toLocaleString('it-IT')} l` : `${r} ml`; }
   if (g < 1) return `${g.toFixed(1)} g`;
   const r = g < 100 ? Math.ceil(g / 5) * 5 : Math.ceil(g / 10) * 10;
   return r >= 1000 ? `${(r / 1000).toLocaleString('it-IT')} kg` : `${r} g`;
@@ -366,13 +392,12 @@ function openRecipe(id, day, slot) {
   const portions = people.map(p => portion(r, p, slot || r.meals[0]));
   const rows = r.ing.map(([k, g], j) => {
     const each = portions.map(x => x.ing[j][1]);
-    const fmt = v => v < 1 ? v.toFixed(1) : Math.round(v);
-    return `<tr><td>${iname(k)}</td>${people.length ? each.map(v => `<td>${fmt(v)}</td>`).join('') + `<td><b>${fmt(each.reduce((a, b) => a + b, 0))}</b></td>` : `<td>${fmt(g)}</td>`}</tr>`;
+    return `<tr><td>${iname(k)}</td>${people.length ? each.map(v => `<td>${amount(k, v)}</td>`).join('') + `<td><b>${amount(k, each.reduce((a, b) => a + b, 0))}</b></td>` : `<td>${amount(k, g)}</td>`}</tr>`;
   }).join('');
   modal(`<h2>${esc(r.name)}</h2><p class="row">${meta(r)}${stars(r)}</p><p class="row links">${links(r)}</p>
-  <div class="scroll"><table><tr><th>Grammi</th>${people.length ? people.map(p => `<th>${esc(p.name)}</th>`).join('') + '<th>Totale</th>' : '<th>1 porzione</th>'}</tr>${rows}
+  <div class="scroll"><table><tr><th>Ingrediente</th>${people.length ? people.map(p => `<th>${esc(p.name)}</th>`).join('') + '<th>Totale</th>' : '<th>1 porzione</th>'}</tr>${rows}
   ${people.length ? `<tr class="muted"><td>kcal</td>${portions.map(x => `<td>${Math.round(x.kcal)}</td>`).join('')}<td></td></tr>` : ''}</table></div>
-  <h3>Preparazione</h3><div class="steps">${r.steps.map((s, i) => stepHtml(s, i, r.name)).join('')}</div>
+  <p class="muted small">Pasta, riso, carne e pesce: peso a crudo. Legumi: cotti e sgocciolati. Liquidi in ml, 1 cucchiaio = circa 15 ml.</p><h3>Preparazione</h3><div class="steps">${r.steps.map((s, i) => stepHtml(s, i, r.name)).join('')}</div>
   <p><button class="ghost" data-act="block" data-id="${esc(r.id)}">Non propormela più</button>${S.custom.some(c => c.id === r.id) ? ` <button class="ghost" data-act="delr" data-id="${esc(r.id)}">Elimina ricetta</button>` : ''}</p>`);
 }
 function openSwap(day, slot) {
@@ -395,7 +420,7 @@ function editPerson(i) {
   <label>Altezza (cm)<input name="height" type="number" min="120" max="230" required value="${p.height}"></label><label>Peso (kg)<input name="weight" type="number" min="30" max="250" step="0.1" required value="${p.weight}"></label></div>
   <label>Attività fisica<select name="act">${opts(ACT, p.act)}</select></label><label>Obiettivo<select name="goal">${opts(GOALS, p.goal)}</select></label>
   <label>Tipo di dieta<select name="diet">${opts(DIETS, p.diet)}</select></label>
-  <fieldset><legend>Allergie e intolleranze</legend>${Object.entries(ALLERG).map(([k, n]) => `<label class="check"><input type="checkbox" name="allerg" value="${k}"${p.allerg.includes(k) ? ' checked' : ''}> ${n}</label>`).join('')}</fieldset>
+  <fieldset><legend>Allergie, intolleranze e salute</legend>${Object.entries(ALLERG).map(([k, n]) => `<label class="check"><input type="checkbox" name="allerg" value="${k}"${p.allerg.includes(k) ? ' checked' : ''}> ${n}</label>`).join('')}</fieldset>
   <button class="primary">Salva</button></form>`);
 }
 function newRecipe() {
@@ -403,7 +428,7 @@ function newRecipe() {
   modal(`<h2>Nuova ricetta</h2><form id="recipe"><label>Nome<input name="name" required></label>
   <fieldset><legend>Adatta per</legend>${ORDER.map(k => `<label class="check"><input type="checkbox" name="meal" value="${k}"> ${SLOT[k]}</label>`).join('')}</fieldset>
   <div class="grid"><label>Minuti<input name="min" type="number" min="1" required value="30"></label><label>Difficoltà<select name="diff">${opts({ 1: 'Facile', 2: 'Media', 3: 'Impegnativa' }, 1)}</select></label></div>
-  <h3>Ingredienti per 1 porzione (grammi)</h3><div id="lines">${line.repeat(4)}</div><button type="button" id="more">+ ingrediente</button>
+  <h3>Ingredienti per 1 porzione (in grammi; per i liquidi 1 ml = 1 g)</h3><div id="lines">${line.repeat(4)}</div><button type="button" id="more">+ ingrediente</button>
   <label>Preparazione (un passaggio per riga)<textarea name="steps" rows="4" required></textarea></label><button class="primary">Salva ricetta</button></form>`);
   $('#more').onclick = () => $('#lines').insertAdjacentHTML('beforeend', line);
 }
@@ -474,6 +499,7 @@ document.addEventListener('change', e => {
     pr.meals = Object.fromEntries(ORDER.map(k => [k, d.getAll('meal').includes(k)]));
     ['wMin', 'wDiff', 'eMin', 'eDiff'].forEach(k => pr[k] = +d.get(k));
     pr.season = d.has('season'); pr.disliked = d.getAll('dis'); save();
+    const bd = $('#discount'); if (bd) bd.textContent = pr.disliked.length;
   } else if (t.dataset.have) { (S.have[wk()] ||= {})[t.dataset.have] = t.checked; save(); }
   else if (t.dataset.extra) { S.extra[wk()][t.dataset.extra].done = t.checked; save(); }
   else if (t.id === 'from') { fromDay = +t.value; render(); }
@@ -487,6 +513,13 @@ document.addEventListener('change', e => {
     }).catch(() => alert('File di backup non valido.'));
   }
 });
-document.addEventListener('input', e => { if (e.target.id === 'q') { book.q = e.target.value; $('#results').innerHTML = bookResults(); } });
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { book.q = e.target.value; $('#results').innerHTML = bookResults(); }
+  else if (e.target.id === 'dissearch') {
+    const v = e.target.value.toLowerCase().trim();
+    document.querySelectorAll('#distags .tag').forEach(t => t.hidden = !t.textContent.toLowerCase().includes(v));
+    document.querySelectorAll('#distags .cat').forEach(c => c.hidden = !c.querySelector('.tag:not([hidden])'));
+  }
+});
 render();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
