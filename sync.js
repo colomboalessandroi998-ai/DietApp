@@ -54,7 +54,7 @@ function schedulePush() {
 }
 
 async function syncNow() {
-  if (!sync || syncBusy) return;
+  if (!sync || syncBusy || draft) return; // con un nuovo piano in anteprima non sincronizzo: prima lo si salva o lo si scarta
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return syncMsg('Offline: sincronizzo appena torna la rete.');
   syncBusy = true; syncMsg('Sincronizzazione…');
   try {

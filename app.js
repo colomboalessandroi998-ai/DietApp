@@ -36,11 +36,11 @@ const DEFAULTS = () => ({
   people: [], plans: {}, favs: {}, custom: [], have: {}, extra: {},
   prefs: { meals: { c: true, p: true, s: true, d: true, x: false }, wMin: 40, wDiff: 2, eMin: 180, eDiff: 3, season: true, disliked: [], blocked: [] }
 });
-let S = DEFAULTS();
+let S = DEFAULTS(), draft = null; // draft = nuovo piano in anteprima, non ancora salvato (vedi generate)
 try { const raw = JSON.parse(localStorage.getItem(KEY)); if (raw) S = { ...S, ...raw, prefs: { ...S.prefs, ...raw.prefs } }; } catch (e) { }
 const save = fromSync => {
   if (fromSync !== true) { S._ts = Date.now(); schedulePush(); } // _ts = ora dell'ultima modifica, serve alla sincronizzazione
-  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { alert('Impossibile salvare i dati su questo browser.'); }
+  try { localStorage.setItem(KEY, JSON.stringify(draft ? { ...S, plans: { ...S.plans, [draft.week]: draft.prev }, have: { ...S.have, [draft.week]: draft.prevHave || {} } } : S)); } catch (e) { alert('Impossibile salvare i dati su questo browser.'); } // finché il nuovo piano è solo in anteprima, su disco resta quello precedente
 };
 
 /* ---------- Ricette ---------- */
@@ -215,6 +215,7 @@ function note(ctx, slot, r) {
   if (slot === 'p' || slot === 'd') { const c = mainProt(r); ctx.cats[c] = (ctx.cats[c] || 0) + 1; ctx.last = c; r.ing.forEach(([k]) => ctx.ings.add(k)); }
 }
 function generate() {
+  if (!draft && S.plans[wk()]) draft = { week: wk(), prev: JSON.parse(JSON.stringify(S.plans[wk()])), prevHave: S.have[wk()] && JSON.parse(JSON.stringify(S.have[wk()])) }; // rigenerare un piano esistente: prima anteprima, poi si decide
   const old = S.plans[wk()] || [], ctx = { used: new Set(), cats: {}, last: '', ings: new Set(), week: {}, recent: recentIds() };
   old.forEach(d => Object.entries(d).forEach(([slot, m]) => { if (m.lock && BYID.has(m.id)) note(ctx, slot, BYID.get(m.id)); }));
   S.plans[wk()] = DAYS.map((_, day) => {
@@ -229,7 +230,7 @@ function generate() {
     }
     return out;
   });
-  S.have[wk()] = {};
+  S.have[wk()] = {}; if (draft) return render();
   save(); render();
 }
 
@@ -318,6 +319,17 @@ function weekNav() {
   const end = addDays(week, 6), f = d => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
   return `<div class="weeknav"><button data-act="week" data-n="-7" aria-label="Settimana precedente">‹</button><strong>${f(week)} – ${f(end)}</strong><button data-act="week" data-n="7" aria-label="Settimana successiva">›</button></div>`;
 }
+const draftBar = () => draft ? `<div class="card draft"><p><b>Nuovo piano generato.</b> Non è ancora salvato: se lo salvi sostituisce quello precedente su tutti i dispositivi.</p><div class="row"><button class="primary" data-act="dsave">Salva il nuovo piano</button><button data-act="dcancel">Tieni il precedente</button></div></div>` : '';
+function draftSave() { if (!draft) return; draft = null; save(); render(); }
+function draftCancel() {
+  if (!draft) return;
+  S.plans[draft.week] = draft.prev; S.have[draft.week] = draft.prevHave || {}; draft = null;
+  render(); schedulePush();
+}
+function settleDraft() { // chiamata quando si lascia la pagina del piano con un'anteprima aperta
+  if (!draft) return;
+  if (confirm('Hai un nuovo piano non ancora salvato.\n\nOK = salva il nuovo piano\nAnnulla = tieni il piano precedente')) draftSave(); else draftCancel();
+}
 function viewPlan() {
   if (!S.people.length) return `<p>Prima aggiungi almeno una persona.</p><button class="primary" data-act="tab" data-tab="persone">Vai a Persone</button>`;
   const plan = S.plans[wk()], flags = forbidden();
@@ -342,7 +354,7 @@ function viewPlan() {
     }).join('');
     return `<article class="card day${iso(date) === iso(new Date()) ? ' today' : ''}"><h3>${DAYS[i]} ${date.getDate()}</h3>${meals}<div class="totals">${totals}</div></article>`;
   }).join('');
-  return weekNav() + `<p class="row"><button class="primary" data-act="gen">Rigenera</button><span class="muted small">⇄ cambia · 🔓 blocca · ✕ salta</span></p><div class="days">${days}</div>`;
+  return weekNav() + draftBar() + `<p class="row"><button class="primary" data-act="gen">Rigenera</button><span class="muted small">⇄ cambia · 🔓 blocca · ✕ salta</span></p><div class="days">${days}</div>`;
 }
 
 function shopping() {
@@ -490,11 +502,13 @@ document.addEventListener('click', e => {
   const meal = () => S.plans[wk()][day][slot];
   const acts = {
     menu: openSettings,
-    tab: () => { tab = b.dataset.tab; render(); scrollTo(0, 0); },
+    dsave: draftSave,
+    dcancel: draftCancel,
+    tab: () => { if (b.dataset.tab !== tab) settleDraft(); tab = b.dataset.tab; render(); scrollTo(0, 0); },
     close: () => dlg.close(),
     edit: () => editPerson(+i),
     delp: () => { if (confirm(`Eliminare ${S.people[i].name}?`)) { S.people.splice(i, 1); save(); render(); } },
-    week: () => { week = addDays(week, +n); fromDay = 0; render(); },
+    week: () => { settleDraft(); week = addDays(week, +n); fromDay = 0; render(); },
     gen: generate,
     open: () => openRecipe(id, day, slot),
     swap: () => openSwap(+day, slot),
@@ -556,7 +570,7 @@ document.addEventListener('change', e => {
       const data = JSON.parse(x);
       if (!Array.isArray(data.people) || !data.prefs) throw 0;
       if (!confirm('Sostituire tutti i dati attuali con il backup?')) return;
-      S = { ...DEFAULTS(), ...data }; save(); reindex(); render();
+      S = { ...DEFAULTS(), ...data }; draft = null; save(); reindex(); render();
     }).catch(() => alert('File di backup non valido.'));
   }
 });
