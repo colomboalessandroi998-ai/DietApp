@@ -18,6 +18,7 @@ const gnum = v => v < 1 ? v.toFixed(1).replace('.', ',') : Math.round(v >= 50 ? 
 const frac = n => { const w = Math.floor(n); return (w ? w : '') + (n - w >= .5 ? '½' : '') || '0'; };
 function amount(k, g) {
   const i = ING[k];
+  if (!(g > 0)) return 'q.b.'; // ingrediente senza grammatura: quanto basta
   if (LIQ[k]) {
     const v = g / LIQ[k];
     let s = `${gnum(v)} ml`;
@@ -485,6 +486,7 @@ function shopping() {
 }
 function qty(k, g) {
   const i = ING[k];
+  if (!(g > 0)) return 'q.b.';
   if (i.pz) { const n = Math.ceil(g / i.pz - .15) || 1; return `${n} pz`; }
   if (LIQ[k]) { const v = g / LIQ[k], r = v < 100 ? Math.ceil(v / 5) * 5 : Math.ceil(v / 10) * 10; return r >= 1000 ? `${(r / 1000).toLocaleString('it-IT')} l` : `${r} ml`; }
   if (g < 1) return `${g.toFixed(1)} g`;
@@ -557,7 +559,8 @@ const stepHtml = (s, i, name) => {
 };
 const links = r => {
   const base = (r.q || r.name).replace(/ (alle erbe|al limone|al pesto|al curry|soia e sesamo)/, '');
-  return `<a class="btn" href="https://www.giallozafferano.it/ricerca-ricette/${q(base).replace(/%20/g, '+')}/" target="_blank" rel="noopener">📖 Ricetta su GialloZafferano</a>
+  const mine = r.url ? `<a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">${/youtu|vimeo|tiktok|instagram|facebook/i.test(r.url) ? '▶ Il mio video' : '🔗 La mia ricetta'}</a> ` : '';
+  return mine + `<a class="btn" href="https://www.giallozafferano.it/ricerca-ricette/${q(base).replace(/%20/g, '+')}/" target="_blank" rel="noopener">📖 Ricetta su GialloZafferano</a>
     <a class="btn" href="https://www.youtube.com/results?search_query=${q('ricetta ' + base)}&sp=EgIQAQ%253D%253D" target="_blank" rel="noopener">▶ Video ricetta</a>`;
 };
 function openRecipe(id, day, slot) {
@@ -571,7 +574,7 @@ function openRecipe(id, day, slot) {
   <div class="scroll"><table><tr><th>Ingrediente</th>${people.length ? people.map(p => `<th>${esc(p.name)}</th>`).join('') + '<th>Totale</th>' : '<th>1 porzione</th>'}</tr>${rows}
   ${people.length ? `<tr class="muted"><td>kcal</td>${portions.map(x => `<td>${Math.round(x.kcal)}</td>`).join('')}<td></td></tr>` : ''}</table></div>
   <p class="muted small">Pasta, riso, carne e pesce: peso a crudo. Legumi: cotti e sgocciolati. Liquidi in ml, 1 cucchiaio = circa 15 ml.</p><h3>Preparazione</h3><div class="steps">${r.steps.map((s, i) => stepHtml(s, i, r.name)).join('')}</div>
-  <p><button class="ghost" data-act="block" data-id="${esc(r.id)}">Non propormela più</button>${S.custom.some(c => c.id === r.id) ? ` <button class="ghost" data-act="delr" data-id="${esc(r.id)}">Elimina ricetta</button>` : ''}</p>`);
+  <p><button class="ghost" data-act="block" data-id="${esc(r.id)}">Non propormela più</button>${S.custom.some(c => c.id === r.id) ? ` <button class="ghost" data-act="editr" data-id="${esc(r.id)}">✏️ Modifica ricetta</button> <button class="ghost" data-act="delr" data-id="${esc(r.id)}">Elimina ricetta</button>` : ''}</p>`);
 }
 function openSwap(day, slot, pid) {
   const cur = S.plans[wk()][day][slot].id, bagP = pid ? S.people.find(p => p.id === pid) : null, good = r => S.favs[r.id] && balanced(r, slot, day, bagP);
@@ -638,14 +641,17 @@ function editPerson(i) {
   <fieldset><legend>Allergie, intolleranze e salute</legend>${Object.entries(ALLERG).map(([k, n]) => `<label class="check"><input type="checkbox" name="allerg" value="${k}"${p.allerg.includes(k) ? ' checked' : ''}> ${n}</label>`).join('')}</fieldset>
   <button class="primary">Salva</button></form>`);
 }
-function newRecipe() {
-  const line = `<div class="row ingline"><select name="k">${Object.entries(ING).sort((a, b) => a[1].n.localeCompare(b[1].n)).map(([k, i]) => `<option value="${k}">${i.n}</option>`).join('')}</select><input name="g" type="number" min="0.1" step="0.1" placeholder="g"></div>`;
-  modal(`<h2>Nuova ricetta</h2><form id="recipe"><label>Nome<input name="name" required></label>
-  <fieldset><legend>Adatta per</legend>${ORDER.map(k => `<label class="check"><input type="checkbox" name="meal" value="${k}"> ${SLOT[k]}</label>`).join('')}</fieldset>
-  <div class="grid"><label>Minuti<input name="min" type="number" min="1" required value="30"></label><label>Difficoltà<select name="diff">${opts({ 1: 'Facile', 2: 'Media', 3: 'Impegnativa' }, 1)}</select></label></div>
-  <h3>Ingredienti per 1 porzione (in grammi; per i liquidi 1 ml = 1 g; per spezie e aromi bastano pochi grammi, anche 0,5)</h3><div id="lines">${line.repeat(4)}</div><button type="button" id="more">+ ingrediente</button>
-  <label>Preparazione (un passaggio per riga)<textarea name="steps" rows="4" required></textarea></label><button class="primary">Salva ricetta</button></form>`);
-  $('#more').onclick = () => $('#lines').insertAdjacentHTML('beforeend', line);
+function newRecipe(id) {
+  const old = typeof id === 'string' ? S.custom.find(x => x.id === id) : null; // con un id si modifica una ricetta creata da me
+  const opt = '<option value="">— scegli ingrediente —</option>' + Object.entries(ING).sort((a, b) => a[1].n.localeCompare(b[1].n)).map(([k, i]) => `<option value="${k}">${i.n}</option>`).join('');
+  const line = (k = '', g = '') => `<div class="row ingline"><select name="k">${opt.replace(`value="${k}"`, `value="${k}" selected`)}</select><input name="g" type="number" min="0" step="0.1" placeholder="q.b." value="${g}"></div>`;
+  modal(`<h2>${old ? 'Modifica ricetta' : 'Nuova ricetta'}</h2><form id="recipe"${old ? ` data-edit="${esc(old.id)}"` : ''}><label>Nome<input name="name" required value="${esc(old?.name || '')}"></label>
+  <fieldset><legend>Adatta per</legend>${ORDER.map(k => `<label class="check"><input type="checkbox" name="meal" value="${k}"${old?.meals.includes(k) ? ' checked' : ''}> ${SLOT[k]}</label>`).join('')}</fieldset>
+  <div class="grid"><label>Minuti<input name="min" type="number" min="1" required value="${old?.min ?? 30}"></label><label>Difficoltà<select name="diff">${opts({ 1: 'Facile', 2: 'Media', 3: 'Impegnativa' }, old?.diff || 1)}</select></label></div>
+  <label>Link alla ricetta o al video (facoltativo)<input name="url" inputmode="url" autocapitalize="off" autocorrect="off" placeholder="https://www.youtube.com/…" value="${esc(old?.url || '')}"></label>
+  <h3>Ingredienti per 1 porzione (in grammi; per i liquidi 1 ml = 1 g; per spezie e aromi bastano pochi grammi, anche 0,5)</h3><p class="muted small">Se lasci vuota la quantità compare "q.b." (quanto basta), utile per sale, spezie o aromi.</p><div id="lines">${old ? old.ing.map(([k, g]) => line(k, g > 0 ? +(+g).toFixed(1) : '')).join('') + line() : line().repeat(4)}</div><button type="button" id="more">+ ingrediente</button>
+  <label>Preparazione (un passaggio per riga)<textarea name="steps" rows="4" required>${esc(old ? old.steps.join('\n') : '')}</textarea></label><button class="primary">${old ? 'Salva modifiche' : 'Salva ricetta'}</button></form>`);
+  $('#more').onclick = () => $('#lines').insertAdjacentHTML('beforeend', line());
 }
 
 /* ---------- Eventi ---------- */
@@ -701,7 +707,8 @@ document.addEventListener('click', e => {
     block: () => { S.prefs.blocked.push(id); save(); dlg.close(); alert('Non verrà più proposta. Usa ⇄ per sostituirla nel piano.'); },
     unblock: () => { S.prefs.blocked = []; save(); render(); },
     delr: () => { if (confirm('Eliminare la ricetta?')) { S.custom = S.custom.filter(r => r.id !== id); delete S.favs[id]; save(); reindex(); dlg.close(); render(); } },
-    new: newRecipe,
+    new: () => newRecipe(),
+    editr: () => newRecipe(id),
     delx: () => { S.extra[wk()].splice(i, 1); save(); render(); },
     syncnow: () => syncNow(),
     synclink: () => syncLink(),
@@ -718,18 +725,26 @@ document.addEventListener('click', e => {
 document.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target, d = new FormData(f);
+  let reopen = null;
   if (f.id === 'syncform') { connectSync(d); return; }
   if (f.id === 'person') {
     const p = { ...Object.fromEntries(d), allerg: d.getAll('allerg') }, i = +f.dataset.i; p.icon = gr(p.icon); if (!p.icon) delete p.icon;
     p.id = i < 0 ? 'p' + Date.now().toString(36) : S.people[i].id || 'p' + i; if (i < 0) S.people.push(p); else S.people[i] = p;
     dlg.close();
   } else if (f.id === 'recipe') {
-    const g = d.getAll('g'), ing = d.getAll('k').map((k, i) => [k, +g[i]]).filter(x => x[1] > 0), meals = d.getAll('meal').join('');
-    if (!ing.length || !meals) return alert('Scegli almeno un pasto e un ingrediente con i grammi.');
-    const r = { id: 'u:' + Date.now(), name: d.get('name'), meals, min: +d.get('min'), diff: +d.get('diff'), ing, steps: d.get('steps').split('\n').filter(x => x.trim()) };
-    S.custom.push(r); reindex(); book.only = 'mine'; dlg.close();
+    const g = d.getAll('g'), ing = d.getAll('k').map((k, i) => [k, Math.max(0, +g[i] || 0)]).filter(x => x[0]), meals = d.getAll('meal').join(''); // senza grammi = q.b.
+    if (!ing.length || !meals) return alert('Scegli almeno un pasto e almeno un ingrediente.');
+    let url = (d.get('url') || '').trim(); if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
+    const base = { name: d.get('name'), meals, min: +d.get('min'), diff: +d.get('diff'), ing, steps: d.get('steps').split('\n').filter(x => x.trim()) }, eid = f.dataset.edit;
+    if (eid) {
+      const i = S.custom.findIndex(x => x.id === eid), r = { ...S.custom[i], ...base };
+      if (url) r.url = url; else delete r.url;
+      S.custom[i] = r; if (S.favs[eid]) S.favs[eid] = r; reopen = eid;
+    } else { const r = { id: 'u:' + Date.now(), ...base }; if (url) r.url = url; S.custom.push(r); book.only = 'mine'; }
+    reindex(); dlg.close();
   } else if (f.id === 'addx') (S.extra[wk()] ||= []).push({ t: d.get('t'), done: false });
   save(); render();
+  if (reopen) openRecipe(reopen);
 });
 document.addEventListener('change', e => {
   const t = e.target;
