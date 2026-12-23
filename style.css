@@ -1,6 +1,7 @@
 :root{--bg:#f5f3ec;--card:#fff;--ink:#1f2a24;--muted:#66736b;--line:#e2e0d6;--accent:#2f6b4f;--on:#fff;--star:#d99a00}
 @media (prefers-color-scheme:dark){:root{--bg:#141815;--card:#1e2420;--ink:#e8ede9;--muted:#98a69e;--line:#313a34;--accent:#6fbf95;--on:#0d1a12;--star:#ffc533}}
 *{box-sizing:border-box}
+html{touch-action:pan-x pan-y} /* niente zoom con due dita o doppio tocco: si comporta come un'app */
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding-bottom:84px}
 header{background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;font-weight:700;color:var(--accent);position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between}
 header button{border:0;background:none;color:var(--accent);padding:0;margin:0;width:44px;height:44px;display:grid;place-items:center}
@@ -14,7 +15,7 @@ h2{font-size:1.25rem;margin:18px 0 10px}h3{margin:0 0 8px;font-size:1.05rem}
 button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;display:inline-block}
 .primary{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
 .ghost{background:none;color:var(--muted)}
-input,select,textarea{font:inherit;width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:none}
 label{display:block;margin-bottom:10px;font-size:.9rem}
 fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 12px}
