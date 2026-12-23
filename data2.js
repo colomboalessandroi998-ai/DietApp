@@ -704,4 +704,54 @@ m-fish-tacos|Tacos di pesce|d|25|1|tortilla:120,merluzzo:130,cappuccio:50,yogurt
 m-riso-tonno-sesamo|Ciotola di riso, tonno e sesamo|d|20|1|riso:70,tonno:80,edamame:50,cetrioli:50,sesamo:5,salsasoia:8|Lessa il riso.;Componi la ciotola con tonno, edamame e cetrioli.;Completa con sesamo e salsa di soia.
 m-ramen-light|Ramen leggero con uova e verdure|d|25|2|noodles:70,brodo:300,uova:55,spinaci:60,salsasoia:10,pollo:60|Scalda il brodo con la salsa di soia.;Cuoci i noodles e rassoda l'uovo.;Servi con pollo a fettine, spinaci e uovo.
 m-zuppa-thai-gamberi|Zuppa thai di gamberi e latte di cocco|d|25|2|gamberi:120,lattecocco:60,funghi:80,lime:10,zenzero:2,noodles:40,brodo:200|Scalda brodo, latte di cocco e zenzero.;Aggiungi funghi e gamberi e cuoci 5 minuti.;Unisci i noodles e il lime.
-m-pollo-teriyaki-riso|Pollo teriyaki con riso|d|25|1|pollo:140,salsasoia:12,miele:8,zenzero:2,riso:70,broccoli:100|Lessa il riso e i broccoli.;Rosola il pollo a pezzi e sfuma con salsa di soia, miele e zenzero.;Servi con riso e broccoli.`;
+m-pollo-teriyaki-riso|Pollo teriyaki con riso|d|25|1|pollo:140,salsasoia:12,miele:8,zenzero:2,riso:70,broccoli:100|Lessa il riso e i broccoli.;Rosola il pollo a pezzi e sfuma con salsa di soia, miele e zenzero.;Servi con riso e broccoli.
+n-porridge-fichi-datteri|Porridge datteri e pistacchi|c|8|1|avena:45,latte:200,datteri:20,pistacchi:10|Cuoci l'avena nel latte mescolando.;Completa con datteri a pezzetti e pistacchi.
+n-overnight-mango-cocco|Overnight oats cocco e kiwi|c|5|1|avena:45,yogurt:125,latte:80,cocco:10,kiwi:100|Mescola avena, yogurt e latte e lascia in frigo tutta la notte.;Aggiungi kiwi e cocco.
+n-skyr-pera-nocciole|Skyr con pera e nocciole|c,s|5|1|skyr:170,pera:130,nocciole:12,miele:8|Taglia la pera.;Unisci allo skyr con nocciole e miele.
+n-toast-ricotta-fragole|Toast ricotta e fragole|c|7|1|pane:60,ricotta:70,fragole:100,miele:6|Tosta il pane.;Spalma la ricotta e aggiungi fragole e miele.
+n-crepes-skyr-pesca|Crêpes con skyr e pesca|c|20|2|farina:40,uova:55,latte:80,skyr:80,pesca:100|Sbatti farina, uova e latte.;Cuoci le crêpes in padella.;Farcisci con skyr e pesca.
+n-yogurt-melone-semi|Yogurt greco con melone e semi|c,s|4|1|yogurt:170,melone:150,semi:10|Taglia il melone a cubetti.;Unisci yogurt e semi.
+n-pane-ricotta-fichi|Pane, ricotta e uva|c|5|1|pane:60,ricotta:80,uva:100,noci:10|Spalma la ricotta sul pane.;Completa con uva e noci.
+n-gallette-skyr-banana|Gallette con skyr e banana|c,s|5|1|gallette:30,skyr:100,banana:100,cannella:1|Spalma lo skyr sulle gallette.;Aggiungi banana e cannella.
+n-pera-pecorino|Pera e pecorino con noci|s|5|1|pera:150,pecorino:20,noci:10|Taglia la pera a fette.;Servi con pecorino e noci.
+n-hummus-finocchi|Finocchi e carote con hummus|s|8|1|finocchi:100,carote:80,hummus:60|Taglia le verdure a bastoncini.;Servi con l'hummus.
+n-edamame-sesamo|Edamame al sesamo|s|10|1|edamame:100,sesamo:5,salsasoia:5|Lessa gli edamame.;Condisci con salsa di soia e sesamo.
+n-melone-fiocchi|Melone e fiocchi di latte|s|4|1|melone:200,fiocchi:100|Taglia il melone.;Servi con i fiocchi di latte.
+n-mela-anacardi|Mela e anacardi|s|3|1|mela:150,anacardi:18|Taglia la mela a spicchi.;Accompagna con gli anacardi.
+n-crostino-acciughe-pomodoro|Crostino al pomodoro e alici|s|8|1|pane:40,pomodoro:80,alici:30,olio:4,origano:1|Tosta il pane.;Aggiungi pomodoro, alici, olio e origano.
+n-pasta-zucchine-pistacchi|Pasta zucchine e pistacchi|p|20|1|pasta:80,zucchine:180,pistacchi:15,parmigiano:8,olio:7|Lessa la pasta.;Salta le zucchine a rondelle in padella con olio.;Unisci la pasta con pistacchi e parmigiano.
+n-pasta-cavolini-speck|Pasta con cavolini e speck|p|25|2|pasta:75,cavolini:150,speck:30,olio:5|Lessa pasta e cavolini tagliati.;Rosola lo speck in padella.;Salta tutto insieme con l'olio.
+n-pasta-verza-ceci|Pasta integrale con verza e ceci|p|30|1|pastaint:70,verza:150,ceci:100,olio:10,rosmarino:1|Stufa la verza a strisce con olio e rosmarino.;Aggiungi i ceci.;Lessa la pasta e uniscila.
+n-pasta-melanzane-tonno|Pasta melanzane e tonno|p|25|1|pasta:80,melanzane:150,tonno:70,pomodoro:100,olio:8|Rosola le melanzane a cubetti.;Aggiungi pomodoro e tonno.;Salta la pasta nel sugo.
+n-gnocchi-radicchio-taleggio|Gnocchi radicchio e scamorza|p|20|1|gnocchi:180,radicchio:120,scamorza:40,olio:6|Stufa il radicchio con l'olio.;Lessa gli gnocchi.;Salta con la scamorza a cubetti.
+n-orzotto-piselli-zafferano|Orzotto piselli e zafferano|p|35|2|orzo:75,piselli:120,zafferano:0.2,brodo:250,parmigiano:12|Tosta l'orzo e cuocilo con il brodo.;Aggiungi i piselli e lo zafferano.;Manteca con parmigiano.
+n-risotto-carciofi|Risotto ai carciofi|p|35|2|riso:80,carciofi:150,brodo:300,parmigiano:15,olio:7|Rosola i carciofi a spicchi con l'olio.;Tosta il riso e cuocilo con il brodo.;Manteca con parmigiano.
+n-farro-fagiolini-feta|Farro con fagiolini e feta|p|30|1|farro:70,fagiolini:150,feta:50,pomodoro:100,olio:7|Lessa farro e fagiolini.;Lascia raffreddare.;Condisci con feta, pomodorini e olio.
+n-quinoa-gamberi-mais|Quinoa con gamberi, mais e zucchine|p|25|1|quinoa:70,gamberi:130,mais:50,zucchine:120,olio:8,lime:15|Lessa la quinoa.;Salta gamberi e zucchine in padella.;Unisci con mais, olio e lime.
+n-riso-venere-salmone|Riso integrale con salmone e cetrioli|p|40|1|risoint:70,salmone:100,cetrioli:100,sesamo:5,salsasoia:8|Lessa il riso.;Cuoci il salmone in padella.;Componi con cetrioli, sesamo e soia.
+n-cuscus-merguez-tacchino|Couscous speziato con tacchino e carote|p|25|1|couscous:70,tacchino:120,carote:120,uvetta:12,curcuma:2,olio:8|Idrata il couscous con acqua calda.;Rosola tacchino e carote con curcuma.;Unisci tutto con l'uvetta.
+n-piadina-pollo-hummus|Piadina con pollo, hummus e carote|p|15|1|piadina:80,pollo:100,hummus:40,carote:60,insalata:40|Cuoci il pollo a strisce.;Scalda la piadina.;Farcisci con hummus, carote e insalata.
+n-panino-uova-asparagi|Panino con frittata di asparagi|p|20|1|pane:90,uova:110,asparagi:100,olio:5|Scotta gli asparagi.;Cuoci la frittata in padella.;Farcisci il pane.
+n-zuppa-orzo-borlotti|Zuppa di orzo e borlotti|p,d|40|1|orzo:50,borlotti:130,carote:60,sedano:40,brodo:300,olio:8|Taglia carote e sedano.;Cuoci l'orzo nel brodo con le verdure.;Aggiungi i borlotti e condisci.
+n-pollo-arancia|Pollo all'arancia con finocchi|d|25|1|pollo:150,arancia:100,finocchi:200,olio:8,pane:50|Rosola il pollo in padella.;Sfuma con il succo d'arancia.;Servi con finocchi a fette e pane.
+n-tacchino-senape|Tacchino alla senape con fagiolini|d|25|1|tacchino:150,senape:10,fagiolini:200,olio:8,pane:60|Lessa i fagiolini.;Rosola il tacchino e aggiungi la senape.;Servi con pane.
+n-manzo-peperoni|Straccetti di manzo e peperoni|d|20|1|manzo:130,peperoni:200,olio:10,pane:60|Taglia i peperoni a strisce e saltali.;Aggiungi il manzo e rosola a fiamma alta.;Servi con pane.
+n-maiale-mele-verza|Lonza con verza e mele|d|35|2|maiale:130,verza:180,mela:80,olio:8,patate:150|Lessa le patate.;Stufa verza e mela.;Rosola la lonza in padella e unisci.
+n-coniglio-peperoni|Coniglio in padella con peperoni|d|50|2|coniglio:150,peperoni:200,olio:10,vinobianco:30,pane:60|Rosola il coniglio.;Sfuma con vino bianco.;Aggiungi i peperoni e cuoci coperto 35 minuti.
+n-vitello-asparagi|Scaloppine di vitello con asparagi|d|25|2|vitello:130,asparagi:200,farina:10,olio:10,patate:180|Lessa asparagi e patate.;Infarina le fettine.;Rosola in padella con olio.
+n-salmone-cavolfiore|Salmone al forno con cavolfiore|d|35|1|salmone:130,cavolfiore:250,curcuma:2,olio:8,pane:50|Taglia il cavolfiore e condiscilo con curcuma e olio.;Cuoci in forno a 200 °C per 15 minuti.;Aggiungi il salmone e cuoci 15 minuti.
+n-orata-patate-olive|Orata con patate e olive|d|45|2|orata:180,patate:200,olive:20,olio:10,rosmarino:1|Taglia le patate sottili in teglia.;Aggiungi orata, olive e rosmarino.;Cuoci in forno a 190 °C per 30 minuti.
+n-merluzzo-porri|Merluzzo con porri e patate|d|30|1|merluzzo:180,porri:150,patate:180,olio:10|Stufa i porri con l'olio.;Aggiungi il merluzzo e cuoci coperto.;Servi con patate lessate.
+n-platessa-pangrattato|Platessa croccante con carote|d|30|1|platessa:170,pangrattato:20,carote:180,olio:10,prezzemolo:3|Passa la platessa nel pangrattato e prezzemolo.;Cuoci in forno a 200 °C per 15 minuti.;Servi con carote a rondelle stufate.
+n-seppie-calamari-zucca|Calamari con zucca e rosmarino|d|30|2|calamari:170,zucca:220,olio:10,pane:60,rosmarino:1|Cuoci la zucca a cubetti in forno.;Scotta i calamari in padella.;Unisci e servi con pane.
+n-polpo-fagioli|Polpo e cannellini|d|20|1|polpo:150,fagioli:130,sedano:60,olio:10,prezzemolo:3,pane:40|Scalda il polpo già cotto e taglialo.;Unisci fagioli e sedano.;Condisci con olio e prezzemolo.
+n-tofu-funghi-zenzero|Tofu con funghi e zenzero|d|20|1|tofu:150,funghi:200,zenzero:3,salsasoia:10,riso:60,olio:7|Lessa il riso.;Salta i funghi con zenzero.;Aggiungi tofu a cubetti e soia.
+n-tempeh-broccoli-sesamo|Tempeh e broccoli al sesamo|d|25|1|tempeh:120,broccoli:200,sesamo:8,salsasoia:10,riso:60|Lessa riso e broccoli.;Rosola il tempeh.;Unisci con soia e sesamo.
+n-frittata-porri|Frittata ai porri con insalata|d|25|1|uova:110,porri:120,insalata:80,parmigiano:10,olio:8,pane:60|Stufa i porri.;Versa le uova con parmigiano e cuoci.;Servi con insalata e pane.
+n-tortino-cavolfiore-ricotta|Tortino di cavolfiore e ricotta|d|45|2|cavolfiore:220,ricotta:100,uova:55,parmigiano:10,pangrattato:15,pane:40|Lessa e schiaccia il cavolfiore.;Mescola con ricotta, uova e parmigiano.;Cuoci in forno con pangrattato a 190 °C per 25 minuti.
+n-clementine-crema|Coppa di yogurt, arancia e pistacchi|x|8|1|yogurt:125,arancia:100,pistacchi:8,miele:8|Pela l'arancia a vivo.;Componi con yogurt, pistacchi e miele.
+n-uva-ricotta-dolce|Coppetta di ricotta e uva|x|8|1|ricotta:90,uva:100,cannella:1,miele:6|Mescola ricotta, miele e cannella.;Aggiungi l'uva.
+n-pere-zenzero|Pere allo zenzero e nocciole|x|25|1|pera:180,zenzero:2,miele:8,nocciole:10|Taglia le pere a metà.;Cuoci in forno a 180 °C con miele e zenzero.;Completa con nocciole.
+n-fragole-cioccolato|Fragole intinte nel cioccolato|x|15|1|fragole:150,fondente85:20|Sciogli il cioccolato.;Intingi le fragole.;Lascia rassodare in frigo.
+n-sfogliatine-datteri-noci|Datteri ripieni di ricotta e noci|x,s|10|1|datteri:40,ricotta:40,noci:10|Apri i datteri e togli il nocciolo.;Farcisci con ricotta e noci.
+n-cetrioli-ricotta-basilico|Cetrioli con ricotta al basilico|s|5|1|cetrioli:150,ricotta:70,basilico:2|Taglia i cetrioli a rondelle.;Servili con la ricotta mescolata al basilico.`;
