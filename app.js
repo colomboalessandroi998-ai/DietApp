@@ -195,7 +195,7 @@ const LIMIT = { 'salumi': 1, 'carne rossa': 2, 'carne bianca': 3, 'pesce': 4, 'u
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const monday = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
-let week = monday(new Date()), tab = S.people.length ? 'piano' : 'persone', book = { q: '', only: 'fav', meal: '', diff: 3, min: 999 }, fromDay = 0, toDay = 6;
+let week = monday(new Date()), tab = S.people.length ? 'piano' : 'persone', book = { q: '', only: 'cat', meal: '', diff: 3, min: 999, all: false, n: 40 }, fromDay = 0, toDay = 6;
 const wk = () => iso(week);
 const limits = day => day > 4 ? [S.prefs.eMin, S.prefs.eDiff] : [S.prefs.wMin, S.prefs.wDiff];
 
@@ -314,7 +314,7 @@ const titleRow = (r, attrs = '', month) => `<div class="titlerow"><button class=
 const metaM = (r, month = new Date().getMonth() + 1, noSeason) => {
   const si = seasonInfo(r);
   const chip = noSeason ? '' : seasonChip(r, month);
-  return `<span class="chip">⏱ ${r.min} min</span><span class="chip d${r.diff}">${DIFF[r.diff]}</span>${chip}`;
+  return `${String(r.id).startsWith('u:') ? '<span class="chip mine" title="Ricetta creata da te">✏️ Mia</span>' : ''}<span class="chip">⏱ ${r.min} min</span><span class="chip d${r.diff}">${DIFF[r.diff]}</span>${chip}`;
 };
 const meta = r => metaM(r, undefined, true);
 
@@ -519,20 +519,36 @@ async function shareList() {
 
 function bookResults() {
   const q = book.q.toLowerCase().split(/\s+/).filter(Boolean);
-  const src = book.only === 'fav' ? Object.values(S.favs) : book.only === 'mine' ? S.custom : ALL;
-  const found = src.filter(r => (!book.meal || r.meals.includes(book.meal)) && r.diff <= book.diff && r.min <= book.min && q.every(w => r.name.toLowerCase().includes(w)));
-  return `<p class="muted">${found.length.toLocaleString('it-IT')} ricette${found.length > 60 ? ' · mostro le prime 60, affina la ricerca' : ''}</p>` +
-    (found.slice(0, 60).map(r => `<div class="card meal">${titleRow(r)}<div class="row">${meta(r)}<span class="grow"></span>${stars(r)}</div></div>`).join('')
-      || '<p>Niente qui. Tocca ☆ su un piatto per salvarlo nella rubrica.</p>');
+  let src;
+  if (book.only === 'fav') src = Object.values(S.favs);
+  else if (book.only === 'mine') src = S.custom;
+  else { const fl = forbidden(); src = ALL.filter(r => (book.all || !r.combo) && safe(r, fl) && likes(r)); } // catalogo: solo ciò che va bene per le persone inserite
+  const found = src.filter(r => (!book.meal || r.meals.includes(book.meal)) && r.diff <= book.diff && r.min <= book.min && q.every(w => r.name.toLowerCase().includes(w))).sort((a, b) => a.name.localeCompare(b.name, 'it'));
+  const rest = found.length - book.n, empty = { fav: 'Nessun preferito: tocca ☆ su un piatto per salvarlo qui.', mine: 'Non hai ancora creato ricette: usa "+ Nuova ricetta mia".' }[book.only] || 'Nessuna ricetta con questi filtri.';
+  return `<p class="muted">${found.length.toLocaleString('it-IT')} ricette${book.only === 'cat' ? ' adatte a chi segue la dieta' : ''}</p>` +
+    (found.slice(0, book.n).map(r => `<div class="card meal">${titleRow(r)}<div class="row">${meta(r)}<span class="grow"></span>${stars(r)}</div></div>`).join('') || `<p>${empty}</p>`) +
+    (rest > 0 ? `<p class="center"><button id="morer" data-act="morer">Mostra altre (${rest.toLocaleString('it-IT')})</button></p>` : '');
+}
+// Scrivo i risultati e, se ce ne sono altri, li carico da solo quando arrivi in fondo alla lista
+let bookIO;
+function showBook() {
+  const box = $('#results'); if (!box) return;
+  box.innerHTML = bookResults();
+  bookIO?.disconnect();
+  const b = $('#morer');
+  if (b && 'IntersectionObserver' in window) { bookIO = new IntersectionObserver(en => { if (en[0].isIntersecting) { book.n += 40; showBook(); } }, { rootMargin: '300px' }); bookIO.observe(b); }
 }
 function viewBook() {
-  return `<h2>Ricettario</h2><div class="grid" id="filters">
-  <label>Mostra<select data-f="only">${opts({ fav: '★ Preferiti', all: 'Tutte', mine: 'Create da me' }, book.only)}</select></label>
+  const tabs = { cat: '📚 Catalogo', fav: '★ Preferiti', mine: '✏️ Mie' };
+  queueMicrotask(showBook);
+  return `<h2>Ricettario</h2><div class="seg bookseg">${Object.entries(tabs).map(([v, t]) => `<label><input type="radio" name="bookonly" data-f="only" value="${v}"${book.only === v ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>
+  <label class="check" id="allrow"${book.only === 'cat' ? '' : ' hidden'}><input type="checkbox" data-f="all"${book.all ? ' checked' : ''}> Includi anche le combinazioni automatiche (migliaia)</label>
+  <div class="grid" id="filters">
   <label>Pasto<select data-f="meal">${opts({ '': 'Tutti', ...SLOT }, book.meal)}</select></label>
   <label>Difficoltà<select data-f="diff">${opts({ 3: 'Tutte', 2: 'Fino a media', 1: 'Facile' }, book.diff)}</select></label>
   <label>Tempo<select data-f="min">${opts({ 999: 'Qualsiasi', 15: '15 min', 30: '30 min', 60: '1 ora' }, book.min)}</select></label></div>
   <input id="q" type="search" placeholder="Cerca: es. farro zucca" value="${esc(book.q)}">
-  <p><button data-act="new">+ Nuova ricetta mia</button></p><div id="results">${bookResults()}</div>`;
+  <p><button data-act="new">+ Nuova ricetta mia</button></p><div id="results"></div>`;
 }
 
 /* ---------- Finestre ---------- */
@@ -641,10 +657,15 @@ function editPerson(i) {
   <fieldset><legend>Allergie, intolleranze e salute</legend>${Object.entries(ALLERG).map(([k, n]) => `<label class="check"><input type="checkbox" name="allerg" value="${k}"${p.allerg.includes(k) ? ' checked' : ''}> ${n}</label>`).join('')}</fieldset>
   <button class="primary">Salva</button></form>`);
 }
+// Elenco ingredienti per il menu a tendina: con un testo mostra solo quelli che lo contengono
+function ingOpts(v = '', keep = '') {
+  const f = v.toLowerCase().trim();
+  const list = Object.entries(ING).filter(([k, i]) => !f || k === keep || i.n.toLowerCase().includes(f)).sort((a, b) => a[1].n.localeCompare(b[1].n));
+  return `<option value="">${f && !list.length ? 'Nessun risultato' : '— scegli ingrediente —'}</option>` + list.map(([k, i]) => `<option value="${k}"${k === keep ? ' selected' : ''}>${i.n}</option>`).join('');
+}
 function newRecipe(id) {
   const old = typeof id === 'string' ? S.custom.find(x => x.id === id) : null; // con un id si modifica una ricetta creata da me
-  const opt = '<option value="">— scegli ingrediente —</option>' + Object.entries(ING).sort((a, b) => a[1].n.localeCompare(b[1].n)).map(([k, i]) => `<option value="${k}">${i.n}</option>`).join('');
-  const line = (k = '', g = '') => `<div class="row ingline"><select name="k">${opt.replace(`value="${k}"`, `value="${k}" selected`)}</select><input name="g" type="number" min="0" step="0.1" placeholder="q.b." value="${g}"></div>`;
+  const line = (k = '', g = '') => `<div class="ingrow"><input type="search" class="ingq" placeholder="🔍 Cerca ingrediente (es. pomodoro)" autocomplete="off"><div class="row ingline"><select name="k">${ingOpts('', k)}</select><input name="g" type="number" min="0" step="0.1" placeholder="q.b." value="${g}"></div></div>`;
   modal(`<h2>${old ? 'Modifica ricetta' : 'Nuova ricetta'}</h2><form id="recipe"${old ? ` data-edit="${esc(old.id)}"` : ''}><label>Nome<input name="name" required value="${esc(old?.name || '')}"></label>
   <fieldset><legend>Adatta per</legend>${ORDER.map(k => `<label class="check"><input type="checkbox" name="meal" value="${k}"${old?.meals.includes(k) ? ' checked' : ''}> ${SLOT[k]}</label>`).join('')}</fieldset>
   <div class="grid"><label>Minuti<input name="min" type="number" min="1" required value="${old?.min ?? 30}"></label><label>Difficoltà<select name="diff">${opts({ 1: 'Facile', 2: 'Media', 3: 'Impegnativa' }, old?.diff || 1)}</select></label></div>
@@ -708,6 +729,7 @@ document.addEventListener('click', e => {
     unblock: () => { S.prefs.blocked = []; save(); render(); },
     delr: () => { if (confirm('Eliminare la ricetta?')) { S.custom = S.custom.filter(r => r.id !== id); delete S.favs[id]; save(); reindex(); dlg.close(); render(); } },
     new: () => newRecipe(),
+    morer: () => { book.n += 40; showBook(); },
     editr: () => newRecipe(id),
     delx: () => { S.extra[wk()].splice(i, 1); save(); render(); },
     syncnow: () => syncNow(),
@@ -759,7 +781,12 @@ document.addEventListener('change', e => {
   else if (t.dataset.extra) { S.extra[wk()][t.dataset.extra].done = t.checked; save(); }
   else if (t.id === 'from') { fromDay = +t.value; if (toDay < fromDay) toDay = fromDay; render(); }
   else if (t.id === 'to') { toDay = +t.value; if (fromDay > toDay) fromDay = toDay; render(); }
-  else if (t.dataset.f) { book[t.dataset.f] = ['diff', 'min'].includes(t.dataset.f) ? +t.value : t.value; $('#results').innerHTML = bookResults(); }
+  else if (t.dataset.f) {
+    const f = t.dataset.f;
+    book[f] = ['diff', 'min'].includes(f) ? +t.value : f === 'all' ? t.checked : t.value; book.n = 40;
+    if (f === 'only') { const ar = $('#allrow'); if (ar) ar.hidden = t.value !== 'cat'; }
+    showBook();
+  }
   else if (t.id === 'import') {
     t.files[0].text().then(x => {
       const data = JSON.parse(x);
@@ -770,7 +797,12 @@ document.addEventListener('change', e => {
   }
 });
 document.addEventListener('input', e => {
-  if (e.target.id === 'q') { book.q = e.target.value; $('#results').innerHTML = bookResults(); }
+  if (e.target.id === 'q') { book.q = e.target.value; book.n = 40; showBook(); }
+  else if (e.target.classList.contains('ingq')) { // ricerca ingrediente nel modulo ricetta
+    const sel = e.target.nextElementSibling.querySelector('select'), v = e.target.value;
+    sel.innerHTML = ingOpts(v, v.trim() ? '' : sel.value);
+    if (v.trim() && sel.options.length > 1) sel.selectedIndex = 1; // seleziona il primo risultato
+  }
   else if (e.target.id === 'dissearch') {
     const v = e.target.value.toLowerCase().trim();
     document.querySelectorAll('#distags .tag').forEach(t => t.hidden = !t.textContent.toLowerCase().includes(v));

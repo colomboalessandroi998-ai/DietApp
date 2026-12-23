@@ -119,6 +119,9 @@ dialog::backdrop{background:#0008}
 #distags{max-height:340px;overflow:auto;margin-top:10px}
 #distags h4{margin:12px 0 4px;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 details.card summary{cursor:pointer;font-weight:600}
+.chip.mine{border-color:var(--accent);color:var(--accent);font-weight:600}
+.bookseg{display:flex;width:100%;margin:6px 0 12px}
+.ingrow{margin-bottom:12px}.ingrow .ingline{margin-bottom:0}.ingq{margin-bottom:5px}
 @media print{header,nav,button,select{display:none}}
 details.card summary{padding:6px 0;list-style-position:inside}
 details.card[open] summary{margin-bottom:8px}
