@@ -41,7 +41,63 @@ cachi|Cachi|Ortofrutta|70|0.6|18|0.2|||10 11 12
 prosciuttocrudo|Prosciutto crudo|Salumi e formaggi|250|26|0|16|MP
 speck|Speck|Salumi e formaggi|290|28|0|20|MP
 farinaceci|Farina di ceci|Dispensa|380|22|50|6|
-uvetta|Uvetta|Dispensa|300|3|79|0.5|`.split('\n').forEach(l => {
+uvetta|Uvetta|Dispensa|300|3|79|0.5|
+sale|Sale|Spezie|0|0|0|0|
+pepe|Pepe nero|Spezie|251|10|64|3.3|
+peperoncino|Peperoncino in polvere|Spezie|318|12|57|17|
+paprika|Paprika|Spezie|282|14|54|13|
+curcuma|Curcuma|Spezie|312|10|67|3.3|
+cannella|Cannella|Spezie|247|4|81|1.2|
+moscata|Noce moscata|Spezie|525|6|49|36|
+zenzero|Zenzero|Spezie|80|1.8|18|0.8|
+vaniglia|Vaniglia|Spezie|288|0.1|13|0.1|
+speziemiste|Spezie miste|Spezie|300|10|50|10|
+origano|Origano|Spezie|265|9|69|4.3|
+rosmarino|Rosmarino|Spezie|131|3.3|21|5.9|
+salvia|Salvia|Spezie|315|11|61|13|
+timo|Timo|Spezie|101|5.6|24|1.7|
+basilico|Basilico|Spezie|23|3.2|2.7|0.6|
+prezzemolo|Prezzemolo|Spezie|36|3|6.3|0.8|
+alloro|Alloro|Spezie|313|7.6|75|8.4|
+menta|Menta|Spezie|70|3.8|15|0.9|
+erbemiste|Erbe aromatiche miste|Spezie|50|3|8|1|
+aglio|Aglio (spicchi)|Ortofrutta|149|6.4|33|0.5||5
+lime|Lime|Ortofrutta|30|0.7|10|0.2||70
+bicarbonato|Bicarbonato|Dispensa|0|0|0|0|
+lievito|Lievito per dolci|Dispensa|53|0.2|28|0|
+lievitobirra|Lievito di birra|Frigo|105|14|13|1.5|
+fecola|Fecola di patate|Dispensa|350|0.3|86|0.1|
+farinaint|Farina integrale|Dispensa|340|12|62|2|G
+semola|Semola rimacinata|Dispensa|350|12|73|1.5|G
+farinamandorle|Farina di mandorle|Dispensa|600|21|9|52|N
+farinasg|Farina senza glutine (mix)|Dispensa|350|3|82|1|
+zuccherocanna|Zucchero di canna|Dispensa|380|0|98|0|
+sciroppoacero|Sciroppo d'acero|Dispensa|260|0|67|0|
+dolcificante|Dolcificante (stevia o eritritolo)|Dispensa|0|0|0|0|
+aceto|Aceto di vino|Dispensa|19|0|0.6|0|
+balsamico|Aceto balsamico|Dispensa|88|0.5|17|0|
+senape|Senape|Dispensa|66|4|6|4|
+maionese|Maionese|Dispensa|680|1|1|75|U
+ketchup|Ketchup|Dispensa|100|1|25|0.1|
+concentrato|Concentrato di pomodoro|Dispensa|80|4.5|15|0.5|
+pelati|Pomodori pelati|Dispensa|24|1.2|4|0.2|
+capperi|Capperi|Dispensa|23|2.4|4|0.9|
+acciughe|Acciughe sott'olio|Dispensa|175|25|0|8|F
+dado|Dado vegetale|Dispensa|230|5|30|8|
+vinobianco|Vino bianco (per sfumare)|Dispensa|70|0|2.5|0|
+oliosemi|Olio di semi|Dispensa|900|0|0|100|
+burro|Burro|Frigo|740|0.6|0.6|82|L
+panna|Panna da cucina|Frigo|290|2.5|3.5|30|L
+latteint|Latte intero|Frigo|64|3.2|4.8|3.6|L
+lattecocco|Latte di cocco|Dispensa|180|1.5|3|18|
+caffe|Caffè|Dispensa|2|0.1|0|0|
+collapesce|Colla di pesce (gelatina)|Dispensa|340|85|0|0|M
+agar|Agar agar|Dispensa|300|0|80|0|
+tahin|Tahin (crema di sesamo)|Dispensa|600|17|21|54|E
+pinoli|Pinoli|Dispensa|670|14|13|68|N
+pistacchi|Pistacchi|Dispensa|600|20|28|45|N
+nocciole|Nocciole|Dispensa|650|15|17|61|N
+anacardi|Anacardi|Dispensa|600|18|30|44|N`.split('\n').forEach(l => {
   const [k, n, cat, kcal, p, c, f, flags = '', pz = '', mesi = ''] = l.split('|');
   ING[k] = { n, cat, kcal: +kcal, p: +p, c: +c, f: +f, flags, pz: +pz || 0, mesi: mesi ? mesi.split(' ').map(Number) : null };
 });
@@ -316,4 +372,130 @@ n-frozen-yogurt-fragole|Frozen yogurt alle fragole|x|5|1|yogurt:150,fragole:100,
 n-crema-ricotta-limone|Crema di ricotta al limone|x|8|1|ricotta:100,limone:10,miele:10,biscotti:15|Lavora la ricotta con limone e miele.;Servi con i biscotti sbriciolati.
 n-banana-split-light|Banana split light|x|8|1|banana:120,yogurt:60,cioccolato:10,mandorle:6|Taglia la banana per il lungo.;Completa con yogurt, cioccolato fuso e mandorle.
 n-budino-pro-cacao-banana|Budino proteico al cacao con banana|xs|3|1|budinopro:200,cacao:3,banana:60|Spolvera il budino con il cacao.;Servi con la banana a rondelle.
-n-crumble-pesche|Crumble di pesche|x|30|2|pesca:150,avena:25,miele:10,mandorle:8|Taglia le pesche a pezzetti in una pirofila.;Mescola avena, miele e mandorle e sbriciola sopra.;Cuoci in forno a 180 °C per 20 minuti.`;
+n-crumble-pesche|Crumble di pesche|x|30|2|pesca:150,avena:25,miele:10,mandorle:8|Taglia le pesche a pezzetti in una pirofila.;Mescola avena, miele e mandorle e sbriciola sopra.;Cuoci in forno a 180 °C per 20 minuti.
+n-insalata-quinoa-ceci|Insalata di quinoa, ceci e verdure|pd|25|1|quinoa:70,ceci:100,pomodoro:100,cetrioli:80,olio:8,feta:30|Lessa la quinoa per 12 minuti e lasciala raffreddare.;Mescola con ceci, pomodori e cetrioli a cubetti.;Completa con feta e olio.
+n-bowl-quinoa-salmone-avocado|Bowl di quinoa, salmone e avocado|pd|25|1|quinoa:70,salmone:100,avocado:50,cetrioli:60,limone:10|Lessa la quinoa.;Cuoci il salmone in padella 4 minuti per lato.;Componi la ciotola con avocado, cetrioli e limone.
+n-quinoa-pollo-zucchine|Quinoa con pollo e zucchine|pd|25|1|quinoa:70,pollo:110,zucchine:150,olio:8|Lessa la quinoa.;Rosola il pollo a bocconcini con le zucchine a rondelle.;Unisci la quinoa e condisci.
+n-insalata-patate-fagiolini-tonno|Insalata di patate, fagiolini e tonno|p|25|1|patate:200,fagiolini:120,tonno:70,olive:10,olio:8|Lessa patate e fagiolini.;Taglia a pezzi e unisci tonno e olive.;Condisci con olio.
+n-insalata-orzo-feta|Insalata d'orzo, feta e cetrioli|p|30|1|orzo:70,feta:40,cetrioli:80,pomodoro:100,olive:10,olio:8|Lessa l'orzo e lascialo raffreddare.;Unisci cetrioli, pomodori, feta e olive.;Condisci con olio.
+n-insalata-riso-prosciutto-piselli|Insalata di riso con prosciutto e piselli|p|25|1|riso:75,prosciutto:50,piselli:60,carote:40,mais:30,olio:8|Lessa il riso e raffreddalo.;Aggiungi piselli lessati, carote a cubetti, mais e prosciutto.;Condisci con olio.
+n-pasta-fredda-pesto-mozzarella|Pasta fredda con pesto, pomodorini e mozzarella|p|20|1|pasta:80,pesto:20,pomodoro:100,mozzarella:50|Lessa la pasta e raffreddala sotto l'acqua.;Condisci con pesto, pomodorini e mozzarella a cubetti.
+n-couscous-pollo-peperoni|Couscous freddo con pollo e peperoni|p|20|1|couscous:70,pollo:100,peperoni:100,cetrioli:60,olio:8|Idrata il couscous con acqua calda.;Cuoci il pollo a bocconcini e i peperoni in padella.;Mescola tutto e condisci con olio.
+n-insalata-lenticchie-uova|Insalata di lenticchie e uova sode|p|15|1|lenticchie:170,uova:55,carote:50,pomodoro:80,olio:8,pane:50|Rassoda l'uovo per 9 minuti.;Mescola lenticchie, carote e pomodori.;Completa con l'uovo a spicchi e servi col pane.
+n-ceci-spinaci-limone|Ceci e spinacini al limone|p|10|1|ceci:150,spinaci:60,pomodoro:80,limone:10,olio:8,pane:60|Scola i ceci e mescolali con gli spinaci crudi e i pomodori.;Condisci con limone e olio e servi con il pane.
+n-insalata-polpo-patate|Insalata di polpo e patate|p|45|2|polpo:150,patate:200,sedano:40,olive:10,olio:8,limone:10|Lessa il polpo per 40 minuti e le patate.;Taglia a pezzi e unisci sedano e olive.;Condisci con olio e limone.
+n-finocchi-arance-tonno|Insalata di finocchi, arance e tonno|p|10|1|finocchi:150,arancia:120,tonno:70,olive:10,pane:60,olio:6|Affetta finocchi e arance.;Unisci tonno e olive.;Condisci con olio e servi con il pane.
+n-radicchio-pere-gorgonzola|Insalata di radicchio, pere e gorgonzola|p|10|1|radicchio:100,pera:100,gorgonzola:30,noci:10,pane:60|Taglia radicchio e pera.;Aggiungi gorgonzola a pezzetti e noci.;Servi con il pane.
+n-bresaola-rucola-grana|Bresaola, rucola e grana con pane|p|8|1|bresaola:70,rucola:50,parmigiano:15,pane:70,olio:6,limone:8|Disponi la bresaola su un piatto con la rucola.;Completa con scaglie di grana, limone e olio.;Servi con il pane.
+n-insalata-tacchino-avocado|Insalata di tacchino e avocado|p|15|1|tacchino:110,avocado:50,romana:100,pomodoro:80,pane:60|Cuoci il tacchino in padella e tagliala a strisce.;Mescola con romana, avocado e pomodoro.;Servi con il pane.
+n-insalata-gamberi-avocado|Insalata di gamberi e avocado|p|15|1|gamberi:120,avocado:50,iceberg:100,cetrioli:60,limone:10,pane:50|Cuoci i gamberi in padella 3 minuti.;Mescola con iceberg, avocado e cetrioli.;Condisci con limone.
+n-panino-tacchino-avocado|Panino con tacchino e avocado|p|8|1|pane:100,tacchino:70,avocado:40,pomodoro:60,insalata:20|Taglia il panino.;Farcisci con tacchino, avocado, pomodoro e insalata.
+n-panino-tonno-pomodoro-rucola|Panino con tonno, pomodoro e rucola|p|8|1|pane:100,tonno:70,pomodoro:80,rucola:20,olio:4|Taglia il panino.;Farcisci con tonno sgocciolato, pomodoro e rucola.
+n-panino-bresaola-ricotta|Panino con bresaola e ricotta|p|8|1|pane:100,bresaola:50,ricotta:40,rucola:20|Spalma la ricotta nel panino.;Aggiungi bresaola e rucola.
+n-panino-frittata-spinaci|Panino con frittata e spinaci|p|15|1|pane:100,uova:110,spinaci:60,parmigiano:8|Prepara una frittata sottile con uova, spinaci e parmigiano.;Farcisci il panino con la frittata.
+n-panino-salmone-stracchino|Panino con salmone affumicato e stracchino|p|8|1|pane:100,salmoneaf:50,stracchino:30,cetrioli:50|Spalma lo stracchino nel panino.;Aggiungi il salmone e i cetrioli a fette.
+n-piadina-pollo-rucola|Piadina con pollo, rucola e stracchino|p|15|1|piadina:90,pollo:100,stracchino:30,rucola:20,pomodoro:60|Cuoci il pollo a fettine in padella.;Scalda la piadina e farciscila con tutti gli ingredienti.
+n-piadina-crudo-mozzarella|Piadina con crudo e mozzarella|p|8|1|piadina:90,prosciuttocrudo:40,mozzarella:50,rucola:20|Scalda la piadina.;Farciscila con crudo, mozzarella e rucola.
+n-wrap-tacchino-hummus|Wrap di tacchino e hummus|p|10|1|tortilla:120,tacchino:80,hummus:40,carote:50,insalata:30|Spalma l'hummus sulla tortilla.;Aggiungi tacchino, carote a julienne e insalata e arrotola.
+n-wrap-uova-avocado|Wrap con uova e avocado|p|12|1|tortilla:120,uova:110,avocado:40,pomodoro:60|Prepara una frittata sottile.;Farcisci la tortilla con frittata, avocado e pomodoro.
+n-toast-speck-scamorza|Toast con speck e scamorza|p|10|1|pane:100,speck:40,scamorza:50,insalata:40|Farcisci il pane con speck e scamorza.;Scalda in padella o in piastra finché il formaggio fonde.;Servi con l'insalata.
+n-pasta-pesto-patate-fagiolini|Pasta al pesto con patate e fagiolini|p|25|1|pasta:80,pesto:25,patate:80,fagiolini:100|Lessa nella stessa pentola patate a cubetti, fagiolini e pasta.;Scola e condisci con il pesto.
+n-pasta-asparagi-ricotta|Pasta asparagi e ricotta|p|25|1|pasta:80,asparagi:200,ricotta:50,parmigiano:8,olio:6|Rosola gli asparagi a rondelle con olio.;Lessa la pasta e uniscila.;Manteca con ricotta e parmigiano.
+n-pasta-alici-pangrattato|Pasta con alici e pangrattato|p|25|2|pasta:80,alici:80,pangrattato:15,olio:8,limone:8|Tosta il pangrattato in padella con poco olio.;Sciogli le alici in olio e unisci la pasta lessata.;Completa con il pangrattato e il limone.
+n-pasta-zucca-speck|Pasta zucca e speck|p|30|1|pasta:80,zucca:200,speck:30,cipolla:30,olio:6|Cuoci la zucca a cubetti con la cipolla fino a farla cremosa.;Rosola lo speck a striscioline.;Unisci la pasta lessata.
+n-pasta-radicchio-speck|Pasta radicchio e speck|p|25|1|pasta:80,radicchio:150,speck:30,parmigiano:8,olio:6|Rosola radicchio e speck in padella.;Unisci la pasta lessata e completa col parmigiano.
+n-pasta-peperoni-ricotta|Pasta ai peperoni e ricotta|p|30|1|pasta:80,peperoni:200,cipolla:30,ricotta:30,olio:8|Cuoci peperoni e cipolla a pezzetti fino a renderli morbidi.;Frulla in parte per ottenere una crema.;Condisci la pasta e completa con la ricotta.
+n-pasta-carciofi-pecorino|Pasta ai carciofi|p|25|1|pasta:80,carciofi:200,pecorino:15,olio:8|Cuoci i carciofi a fettine in padella con olio.;Unisci la pasta lessata e completa con il pecorino.
+n-pasta-spinaci-ricotta|Pasta spinaci e ricotta|p|20|1|pasta:80,spinaci:150,ricotta:60,parmigiano:8|Appassisci gli spinaci in padella.;Unisci la ricotta e la pasta lessata.;Completa col parmigiano.
+n-pasta-sgombro-pomodorini|Pasta sgombro e pomodorini|p|20|1|pasta:80,sgombro:70,pomodoro:120,olio:8|Cuoci i pomodorini in padella con olio.;Aggiungi lo sgombro sgocciolato.;Unisci la pasta lessata.
+n-pasta-integrale-lenticchie|Pasta integrale e lenticchie|pd|35|1|pastaint:60,lenticchie:150,passata:60,carote:30,cipolla:30,olio:8|Soffriggi carote e cipolla tritate.;Aggiungi passata e lenticchie e cuoci 10 minuti.;Lessa la pasta e mescola.
+n-pasta-piselli-prosciutto|Pasta piselli e prosciutto|p|25|1|pasta:80,piselli:100,prosciutto:40,cipolla:30,olio:6|Rosola cipolla e piselli in padella.;Aggiungi il prosciutto a striscioline.;Unisci la pasta lessata.
+n-pasta-gorgonzola-noci|Pasta gorgonzola e noci|p|20|1|pasta:80,gorgonzola:40,noci:10,latte:30,rucola:20|Sciogli il gorgonzola con il latte a fuoco basso.;Condisci la pasta lessata e completa con noci e rucola.
+n-riso-pilaf-pollo|Riso pilaf con pollo|p|30|1|riso:75,pollo:110,carote:50,piselli:50,cipolla:30,olio:6|Rosola cipolla, carote e pollo a cubetti.;Aggiungi il riso e cuoci con acqua calda per 15 minuti.;Unisci i piselli a metà cottura.
+n-riso-integrale-ceci-spinaci|Riso integrale, ceci e spinaci|pd|30|1|risoint:70,ceci:100,spinaci:150,olio:8|Lessa il riso integrale.;Salta ceci e spinaci in padella con olio.;Unisci il riso.
+n-risotto-asparagi|Risotto agli asparagi|d|35|2|riso:80,asparagi:200,cipolla:30,brodo:250,parmigiano:15,olio:6|Soffriggi la cipolla e le punte di asparagi.;Tosta il riso e cuoci con il brodo.;Manteca con parmigiano.
+n-risotto-pere-gorgonzola|Risotto pere e gorgonzola|d|35|2|riso:80,pera:100,gorgonzola:30,cipolla:30,brodo:250,olio:5|Soffriggi la cipolla.;Tosta il riso e cuoci con il brodo.;Unisci la pera a dadini e il gorgonzola a fine cottura.
+n-farro-funghi-spinaci|Farro con funghi e spinaci|pd|35|1|farro:70,funghi:150,spinaci:100,parmigiano:10,olio:8|Lessa il farro.;Salta funghi e spinaci in padella con olio.;Unisci il farro e completa col parmigiano.
+n-orzotto-zucca|Orzotto alla zucca|pd|40|1|orzo:75,zucca:200,cipolla:30,brodo:250,parmigiano:10,olio:6|Soffriggi cipolla e zucca a cubetti.;Aggiungi l'orzo e cuoci con il brodo per 25 minuti.;Completa col parmigiano.
+n-polenta-ragu-lenticchie|Polenta con ragù di lenticchie|pd|40|1|polenta:70,lenticchie:130,passata:80,carote:30,cipolla:30,olio:6|Prepara il ragù con carote, cipolla, passata e lenticchie.;Cuoci la polenta.;Servi la polenta con il ragù.
+n-gnocchi-zucchine-gamberi|Gnocchi zucchine e gamberi|p|20|1|gnocchi:200,zucchine:100,gamberi:100,olio:6|Rosola zucchine e gamberi in padella.;Lessa gli gnocchi e saltali nel condimento.
+n-ravioli-zucchine-limone|Ravioli con zucchine e limone|p|15|1|ravioli:150,zucchine:150,limone:8,olio:6,parmigiano:8|Lessa i ravioli.;Salta le zucchine a rondelle in padella.;Condisci con limone e parmigiano.
+n-noodles-tofu-verdure|Noodles di riso con tofu e verdure|pd|20|1|noodles:70,tofu:120,carote:60,zucchine:100,salsasoia:10,sesamo:5,olio:5|Idrata i noodles come da confezione.;Salta tofu e verdure in padella.;Unisci i noodles e condisci con salsa di soia e sesamo.
+n-noodles-pollo-broccoli|Noodles con pollo e broccoli|pd|25|1|noodles:70,pollo:110,broccoli:150,salsasoia:10,olio:5|Lessa i broccoli e i noodles.;Rosola il pollo a strisce.;Unisci tutto e condisci con salsa di soia.
+n-poke-tonno-edamame|Poke di tonno ed edamame|pd|25|1|riso:70,tonno:100,edamame:60,cetrioli:60,avocado:40,salsasoia:10|Lessa il riso e raffreddalo.;Componi la ciotola con tonno, edamame, cetrioli e avocado.;Condisci con salsa di soia.
+n-bowl-tempeh-verdure|Bowl di riso, tempeh e verdure|pd|25|1|risoint:70,tempeh:100,broccoli:120,carote:50,salsasoia:10,sesamo:5|Lessa il riso integrale.;Rosola il tempeh a cubetti.;Cuoci al vapore broccoli e carote e componi la ciotola con sesamo.
+n-seitan-peperoni-riso|Seitan con peperoni e riso|pd|25|1|seitan:120,riso:70,peperoni:150,olio:6,salsasoia:8|Lessa il riso.;Rosola il seitan con i peperoni a strisce.;Sfuma con la salsa di soia.
+n-farinata-ceci-insalata|Farinata di ceci con insalata|p|35|2|farinaceci:80,olio:8,insalata:100,pomodoro:80|Sbatti la farina di ceci con acqua e lascia riposare.;Versa in teglia con olio e cuoci in forno a 220 °C per 20 minuti.;Servi con l'insalata e i pomodori.
+n-crema-zucchine-ricotta|Crema di zucchine con ricotta|pd|25|1|zucchine:300,patate:80,ricotta:40,pane:60,olio:6|Lessa zucchine e patate in poca acqua.;Frulla con un po' di acqua di cottura e completa con la ricotta.;Servi con il pane tostato.
+n-spaghetti-vongole|Spaghetti alle vongole|d|25|2|pasta:80,vongole:200,olio:10,pomodoro:60|Apri le vongole in padella coperta con olio.;Lessa la pasta al dente e saltala con le vongole e i pomodorini.
+n-pollo-peperonata|Pollo e peperonata|d|40|1|pollo:150,peperoni:200,cipolla:30,olio:8,pane:60|Rosola il pollo a pezzi.;Aggiungi cipolla e peperoni a pezzetti e cuoci coperto 25 minuti.;Servi con il pane.
+n-pollo-mandorle-riso|Pollo alle mandorle con riso|d|30|1|pollo:130,mandorle:15,riso:60,zucchine:100,salsasoia:8|Lessa il riso.;Rosola il pollo a bocconcini con le zucchine.;Aggiungi mandorle e salsa di soia.
+n-petto-pollo-ripieno|Petto di pollo ripieno di spinaci e mozzarella|d|40|2|pollo:150,spinaci:100,mozzarella:40,olio:6,patate:150|Apri il petto a libro e farcisci con spinaci e mozzarella.;Chiudi con uno stecchino.;Cuoci in forno a 190 °C con le patate per 30 minuti.
+n-pollo-cacciatora|Pollo alla cacciatora|d|50|2|pollo:160,passata:100,cipolla:30,olive:10,olio:8,polenta:50|Rosola il pollo con la cipolla.;Aggiungi passata e olive e cuoci 35 minuti.;Servi con la polenta.
+n-pollo-tikka-riso|Pollo al curry e yogurt con riso|d|35|2|pollo:140,yogurt:60,curry:4,riso:60,spinaci:100|Marina il pollo a cubetti con yogurt e curry.;Cuocilo in padella 12 minuti.;Servi con riso e spinaci saltati.
+n-tacchino-limone-fagiolini|Fettine di tacchino al limone con fagiolini|d|20|1|tacchino:140,limone:20,fagiolini:200,farina:8,olio:8,pane:60|Infarina leggermente le fettine.;Rosola in padella e sfuma con il limone.;Servi con i fagiolini lessati.
+n-rolle-tacchino-verdure|Rollè di tacchino e verdure|d|50|2|tacchino:150,zucchine:100,prosciutto:30,patate:180,olio:8|Stendi la fetta di tacchino e farciscila con zucchine e prosciutto.;Arrotola e lega.;Cuoci in forno a 190 °C con le patate per 35 minuti.
+n-hamburger-pollo-zucchine|Hamburger di pollo e zucchine|d|30|1|pollo:140,zucchine:80,pangrattato:15,uova:20,insalata:60,pane:60|Trita il pollo e mescola con zucchine grattugiate, uovo e pangrattato.;Forma gli hamburger e cuoci in padella 5 minuti per lato.;Servi con insalata e pane.
+n-vitello-limone-spinaci|Scaloppine di vitello al limone|d|20|1|vitello:140,limone:20,farina:8,olio:8,spinaci:200,pane:50|Infarina le fettine e rosolale in padella.;Sfuma con il limone.;Servi con gli spinaci saltati.
+n-vitello-tonnato-light|Vitello tonnato leggero|d|40|2|vitello:130,tonno:40,yogurt:40,limone:10,patate:150,insalata:50|Lessa il vitello e affettalo sottile.;Frulla tonno, yogurt e limone per la salsa.;Servi con la salsa, le patate e l'insalata.
+n-coniglio-forno-patate|Coniglio al forno con patate|d|60|2|coniglio:160,patate:200,carote:50,olio:8|Disponi il coniglio a pezzi in teglia con patate e carote.;Condisci con olio e rosmarino.;Cuoci in forno a 190 °C per 50 minuti.
+n-manzo-pizzaiola|Fettine di manzo alla pizzaiola|d|30|1|manzo:140,passata:150,olive:10,olio:8,pane:60|Rosola le fettine in padella.;Aggiungi passata e olive e cuoci 10 minuti.;Servi con il pane.
+n-polpette-manzo-sugo|Polpette di manzo al sugo|d|40|2|macinato:140,pangrattato:15,uova:20,parmigiano:10,passata:150,pane:50|Impasta carne, uovo, pangrattato e parmigiano.;Forma le polpette e rosolale.;Cuocile nella passata per 20 minuti.
+n-stufato-manzo-carote-piselli|Stufato di manzo con carote e piselli|d|80|2|manzo:140,carote:80,piselli:60,patate:150,passata:60,olio:8|Rosola la carne a pezzi.;Aggiungi carote, passata e acqua e cuoci per 50 minuti.;Unisci piselli e patate negli ultimi 20 minuti.
+n-lonza-radicchio-polenta|Lonza al radicchio con polenta|d|40|2|maiale:140,radicchio:150,polenta:50,olio:8|Rosola la lonza a fettine.;Aggiungi il radicchio a strisce e cuoci 10 minuti.;Servi con la polenta.
+n-saltimbocca-vitello|Saltimbocca alla romana|d|20|2|vitello:130,prosciuttocrudo:30,farina:8,olio:6,spinaci:200|Copri ogni fettina con il prosciutto e fissa con uno stecchino.;Rosola in padella con poco olio.;Servi con gli spinaci saltati.
+n-spiedini-gamberi-zucchine|Spiedini di gamberi e zucchine|d|20|1|gamberi:150,zucchine:150,limone:10,olio:8,pane:60|Infilza gamberi e zucchine a rondelle negli spiedini.;Cuoci in padella o sulla griglia 8 minuti.;Servi con il limone e il pane.
+n-fajitas-pollo|Fajitas di pollo e peperoni|d|25|1|tortilla:120,pollo:120,peperoni:120,cipolla:30,yogurt:40,avocado:30|Rosola pollo, peperoni e cipolla a strisce.;Scalda le tortillas.;Farciscile e completa con yogurt e avocado.
+n-burrito-fagioli-avocado|Burrito di fagioli, riso e avocado|d|25|1|tortilla:120,borlotti:80,riso:40,avocado:40,mais:30,scamorza:30|Mescola fagioli, riso cotto e mais.;Farcisci la tortilla con il composto, l'avocado e la scamorza.;Arrotola e scalda in padella.
+n-salmone-asparagi-patate|Salmone con asparagi e patate|d|25|1|salmone:130,asparagi:200,limone:10,patate:150,olio:5|Lessa le patate a pezzi.;Cuoci il salmone e gli asparagi in padella.;Condisci con limone.
+n-salmone-gratinato-zucchine|Salmone gratinato con zucchine|d|25|1|salmone:130,pangrattato:15,zucchine:200,olio:6,pane:50|Copri il salmone con il pangrattato condito.;Cuoci in forno a 200 °C per 12 minuti con le zucchine.
+n-merluzzo-gratinato-broccoli|Merluzzo gratinato con broccoli|d|25|1|merluzzo:180,pangrattato:15,broccoli:200,olio:6,patate:100|Cospargi il merluzzo con pangrattato e olio.;Cuoci in forno a 200 °C per 15 minuti.;Servi con broccoli e patate lessati.
+n-orata-limone-finocchi|Orata al limone con finocchi|d|40|1|orata:170,limone:15,finocchi:200,patate:150,olio:8|Disponi orata, finocchi e patate in teglia.;Condisci con limone e olio.;Cuoci in forno a 190 °C per 30 minuti.
+n-platessa-pomodorini|Platessa ai pomodorini|d|20|1|platessa:180,pomodoro:150,olive:10,olio:8,pane:70|Cuoci i pomodorini in padella con olio e olive.;Aggiungi la platessa e cuoci 6 minuti.;Servi con il pane.
+n-alici-gratinate|Alici gratinate con insalata|d|30|1|alici:150,pangrattato:15,olio:6,limone:10,insalata:80,pane:60|Disponi le alici in teglia e copri con pangrattato.;Cuoci in forno a 200 °C per 15 minuti.;Servi con limone e insalata.
+n-polpo-umido-pane|Polpo in umido con pane|d|60|2|polpo:180,passata:100,olive:10,olio:8,pane:70|Cuoci il polpo nella passata con le olive per 45 minuti.;Servi con il pane.
+n-calamari-griglia-insalata|Calamari alla griglia con insalata|d|20|1|calamari:200,limone:10,olio:8,insalata:100,pane:70|Cuoci i calamari sulla piastra 5 minuti.;Condisci con limone e olio.;Servi con l'insalata e il pane.
+n-gamberi-pomodorini-couscous|Gamberi con pomodorini e couscous|d|20|1|gamberi:140,pomodoro:120,couscous:60,olio:8|Idrata il couscous.;Cuoci gamberi e pomodorini in padella.;Unisci il couscous.
+n-impepata-cozze|Impepata di cozze|d|20|1|cozze:250,limone:10,olio:8,pane:80|Apri le cozze in padella coperta con olio.;Completa con pepe e limone.;Servi con il pane.
+n-zuppa-vongole-fagioli|Zuppa di vongole e fagioli|d|30|2|vongole:200,fagioli:100,passata:60,olio:8,pane:60|Apri le vongole in padella.;Aggiungi fagioli e passata e cuoci 10 minuti.;Servi con il pane.
+n-zuppetta-pesce|Zuppetta di pesce|d|40|2|merluzzo:100,cozze:100,gamberi:60,passata:150,olio:8,pane:60|Cuoci la passata con olio.;Aggiungi il pesce e cuoci 10 minuti.;Servi con il pane.
+n-uova-in-purgatorio|Uova in purgatorio|d|25|1|uova:110,passata:200,olio:6,pane:70|Scalda la passata con olio.;Rompi le uova nel sugo e cuoci coperto 6 minuti.;Servi con il pane.
+n-frittata-asparagi|Frittata agli asparagi|d|25|1|uova:110,asparagi:150,parmigiano:10,pane:60,olio:6|Rosola gli asparagi a rondelle.;Versa le uova sbattute con il parmigiano.;Cuoci coperto 5 minuti per lato.
+n-frittata-bietole-ricotta|Frittata di bietole e ricotta|d|25|1|uova:110,bietole:150,ricotta:40,pane:60|Lessa e strizza le bietole.;Mescola con uova e ricotta.;Cuoci in padella 5 minuti per lato.
+n-frittata-peperoni|Frittata di peperoni|d|25|1|uova:110,peperoni:150,cipolla:30,pane:60,olio:6|Rosola peperoni e cipolla.;Versa le uova sbattute e cuoci 5 minuti per lato.
+n-torta-salata-spinaci-ricotta|Torta salata light di spinaci e ricotta|d|50|2|spinaci:200,ricotta:80,uova:40,parmigiano:12,farina:15,pane:40|Appassisci gli spinaci.;Mescola con ricotta, uova, farina e parmigiano.;Cuoci in forno a 180 °C per 35 minuti.
+n-flan-zucchine|Flan di zucchine|d|50|2|zucchine:250,uova:50,latte:50,parmigiano:12,pane:50|Cuoci le zucchine e frullale con uova, latte e parmigiano.;Versa in stampini e cuoci a bagnomaria in forno a 180 °C per 30 minuti.
+n-mozzarella-carrozza-forno|Mozzarella in carrozza al forno|d|25|1|pane:80,mozzarella:80,uova:30,pomodoro:100|Farcisci il pane con la mozzarella.;Passa nell'uovo sbattuto.;Cuoci in forno a 200 °C per 12 minuti e servi con i pomodori.
+n-scamorza-griglia-verdure|Scamorza alla griglia con verdure|d|20|1|scamorza:100,zucchine:150,peperoni:100,pane:60,olio:6|Griglia le verdure a fette.;Cuoci la scamorza sulla piastra 3 minuti per lato.;Servi con il pane.
+n-ricotta-forno-verdure|Ricotta al forno con verdure|d|35|1|ricotta:150,zucchine:150,pomodoro:100,pane:60,olio:6|Condisci la ricotta con olio ed erbe.;Cuoci in forno a 180 °C per 20 minuti con le verdure a fette.;Servi con il pane.
+n-polpette-lenticchie-sugo|Polpette di lenticchie al sugo|d|40|2|lenticchie:170,pangrattato:20,uova:20,passata:120,parmigiano:8,pane:50|Schiaccia le lenticchie e mescola con uovo, pangrattato e parmigiano.;Forma le polpette e rosolale.;Cuocile nella passata per 10 minuti.
+n-zuppa-ceci-spinaci|Zuppa di ceci e spinaci|d|30|1|ceci:150,spinaci:150,patate:100,cipolla:30,olio:8,pane:50|Soffriggi la cipolla.;Aggiungi patate, ceci e acqua e cuoci 15 minuti.;Unisci gli spinaci per gli ultimi 5 minuti.
+n-zuppa-fagioli-cappuccio|Zuppa di fagioli e cappuccio|d|40|1|fagioli:120,cappuccio:150,patate:100,carote:40,olio:8,pane:50|Soffriggi le carote.;Aggiungi cappuccio, patate, fagioli e acqua e cuoci 30 minuti.
+n-minestrone-quinoa|Minestrone con quinoa|d|40|1|quinoa:50,zucchine:100,carote:60,patate:100,fagioli:80,olio:8|Taglia le verdure a cubetti.;Cuocile in acqua per 20 minuti.;Aggiungi quinoa e fagioli e cuoci 12 minuti.
+n-crema-ceci-crostini|Crema di ceci con crostini|d|25|1|ceci:200,patate:60,pane:60,olio:8|Lessa le patate.;Frulla con i ceci e un po' di acqua.;Servi con crostini di pane e olio.
+n-curry-ceci-spinaci|Curry di ceci e spinaci|d|30|1|ceci:150,spinaci:150,passata:80,curry:4,riso:60,olio:6|Soffriggi il curry in olio.;Aggiungi passata, ceci e spinaci e cuoci 12 minuti.;Servi con il riso.
+n-curry-patate-dolci-lenticchie|Curry di patate dolci e lenticchie|d|35|1|patatedolci:200,lenticchie:100,passata:60,curry:4,riso:50,olio:6|Rosola le patate dolci a cubetti con il curry.;Aggiungi passata, lenticchie e acqua e cuoci 20 minuti.;Servi con il riso.
+n-patate-dolci-ripiene|Patate dolci ripiene di ceci e feta|d|50|1|patatedolci:250,ceci:100,feta:40,yogurt:30|Cuoci le patate dolci intere in forno a 200 °C per 40 minuti.;Aprile e farciscile con ceci, feta e yogurt.
+n-melanzane-feta-pomodorini|Melanzane al forno con feta e pomodorini|d|40|1|melanzane:300,feta:50,pomodoro:100,olio:8,pane:60|Taglia le melanzane a metà e disponile in teglia con i pomodorini.;Cuoci in forno a 200 °C per 30 minuti.;Completa con la feta.
+n-zucca-forno-feta|Zucca al forno con feta e semi|d|40|1|zucca:300,feta:50,semi:10,olio:6,pane:60|Taglia la zucca a spicchi.;Cuoci in forno a 200 °C per 30 minuti.;Completa con feta e semi.
+n-cavolfiore-gratinato|Cavolfiore gratinato|d|40|1|cavolfiore:300,parmigiano:15,pangrattato:10,ricotta:40,pane:60|Lessa il cavolfiore a cimette.;Disponi in teglia con ricotta, parmigiano e pangrattato.;Gratina in forno a 200 °C per 15 minuti.
+n-tofu-broccoli-saltati|Tofu e broccoli saltati|d|20|1|tofu:140,broccoli:200,salsasoia:10,sesamo:5,riso:60|Lessa il riso.;Salta tofu e broccoli in padella con la salsa di soia.;Completa con il sesamo.
+n-carciofi-gratinati|Carciofi gratinati|d|35|2|carciofi:250,pangrattato:15,parmigiano:10,olio:8,uova:55,pane:50|Pulisci i carciofi e lessali.;Disponili in teglia con pangrattato, parmigiano e olio.;Gratina in forno e servi con l'uovo sodo.
+n-peperoni-ripieni-tonno-riso|Peperoni ripieni di tonno e riso|d|50|2|peperoni:250,tonno:70,riso:40,passata:60,olio:6|Svuota i peperoni.;Riempili con riso lessato, tonno e passata.;Cuoci in forno a 190 °C per 35 minuti.
+n-fagiolini-patate-uova|Fagiolini, patate e uova|d|25|1|fagiolini:200,patate:200,uova:110,olio:8|Lessa fagiolini e patate.;Rassoda le uova.;Condisci tutto con olio.
+n-tempeh-verdure-padella|Tempeh con verdure in padella|d|20|1|tempeh:120,peperoni:100,zucchine:100,riso:60,salsasoia:10,olio:5|Lessa il riso.;Rosola il tempeh a cubetti con le verdure.;Sfuma con la salsa di soia.
+n-seitan-pizzaiola-polenta|Seitan alla pizzaiola con polenta|d|25|1|seitan:130,passata:120,olive:10,polenta:50,olio:6|Cuoci la passata con le olive.;Aggiungi il seitan a fettine e cuoci 10 minuti.;Servi con la polenta.
+n-lasagne-verdure|Lasagne alle verdure|d|75|3|farina:50,uova:30,zucchine:150,melanzane:100,ricotta:50,passata:100,mozzarella:30|Prepara la sfoglia con farina e uova.;Cuoci le verdure a dadini con la passata.;Alterna sfoglia, verdure, ricotta e mozzarella.;Cuoci in forno a 180 °C per 30 minuti.
+n-cannelloni-ricotta-spinaci|Cannelloni ricotta e spinaci|d|60|3|farina:50,uova:30,ricotta:80,spinaci:120,passata:100,parmigiano:10|Prepara la sfoglia con farina e uova e ritaglia dei rettangoli.;Farcisci con ricotta e spinaci e arrotola.;Copri con passata e parmigiano e cuoci in forno a 190 °C per 25 minuti.
+n-pasta-fagioli-cozze|Pasta e fagioli con cozze|d|35|2|pasta:50,fagioli:100,cozze:120,passata:60,olio:8|Cuoci i fagioli con la passata.;Aggiungi la pasta e cuoci.;Unisci le cozze aperte in padella.
+n-gnocchi-gorgonzola-spinaci|Gnocchi al gorgonzola e spinaci|d|25|1|gnocchi:200,gorgonzola:40,spinaci:100,latte:30|Appassisci gli spinaci.;Sciogli il gorgonzola con il latte.;Lessa gli gnocchi e condiscili.
+n-zuppa-cipolle-gratinata|Zuppa di cipolle gratinata|d|45|2|cipolla:250,brodo:300,pane:60,parmigiano:15,olio:5|Stufa le cipolle a fettine in olio.;Aggiungi il brodo e cuoci 25 minuti.;Servi con crostini di pane e parmigiano gratinati.
+n-orecchiette-broccoli-alici|Orecchiette broccoli e alici|d|30|2|pasta:80,broccoli:200,alici:50,olio:8,pangrattato:8|Lessa i broccoli con la pasta.;Sciogli le alici in olio.;Salta tutto e completa con pangrattato tostato.
+n-spaghetti-gamberi-limone|Spaghetti gamberi e limone|d|20|1|pasta:80,gamberi:120,limone:10,olio:8|Rosola i gamberi in olio.;Lessa gli spaghetti e saltali con i gamberi e il limone.
+n-tagliatelle-funghi|Tagliatelle ai funghi|d|30|1|pasta:80,funghi:200,cipolla:20,parmigiano:10,olio:8|Rosola i funghi con la cipolla.;Lessa la pasta e saltala nel condimento.;Completa col parmigiano.
+n-paella-light|Paella leggera di pollo e gamberi|d|45|2|riso:75,pollo:80,gamberi:80,piselli:50,peperoni:80,zafferano:0.2,brodo:200,olio:8|Rosola il pollo e i peperoni.;Tosta il riso e aggiungi brodo e zafferano.;Cuoci 15 minuti e unisci gamberi e piselli.
+n-couscous-pesce-verdure|Couscous di pesce e verdure|d|40|2|couscous:70,merluzzo:120,zucchine:100,carote:60,ceci:50,olio:6|Cuoci verdure e ceci in poca acqua.;Aggiungi il merluzzo a pezzi e cuoci 8 minuti.;Servi sul couscous idratato.
+n-gulasch-manzo-polenta|Gulasch di manzo con polenta|d|90|2|manzo:140,peperoni:100,cipolla:40,passata:60,polenta:50,olio:6|Rosola la carne con cipolla.;Aggiungi peperoni e passata e cuoci a fuoco basso per 70 minuti.;Servi con la polenta.
+n-pollo-pesto-pomodorini|Pollo al pesto e pomodorini|d|35|1|pollo:150,pesto:20,pomodoro:150,patate:150|Disponi il pollo con patate e pomodorini in teglia.;Spalma con il pesto.;Cuoci in forno a 200 °C per 25 minuti.
+n-merluzzo-curry-riso|Merluzzo al curry con riso|d|25|1|merluzzo:160,curry:3,yogurt:40,riso:60,spinaci:100|Lessa il riso.;Cuoci il merluzzo in padella con curry e yogurt.;Servi con spinaci saltati.
+n-bastoncini-merluzzo-forno|Bastoncini di merluzzo al forno|d|30|1|merluzzo:170,pangrattato:25,uova:20,piselli:80,patate:150,olio:6|Taglia il merluzzo a bastoncini e passalo nell'uovo e nel pangrattato.;Cuoci in forno a 200 °C per 15 minuti.;Servi con piselli e patate.`;

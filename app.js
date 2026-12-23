@@ -10,10 +10,10 @@ const ALLERG = { G: 'Glutine', L: 'Latte (allergia: niente latticini)', D: 'Latt
 const ACT = { 1.2: 'Sedentario', 1.375: 'Leggero (1-3 allenamenti)', 1.55: 'Moderato (3-5 allenamenti)', 1.725: 'Intenso (6-7 allenamenti)' };
 const GOALS = { dimagrire: 'Dimagrire', mantenere: 'Mantenermi', massa: 'Mettere massa muscolare' };
 const SLOTI = { c: '🥐', p: '🍝', s: '🍎', d: '🍽️', x: '🍰' };
-// Reflusso (flag Y): niente pomodoro, agrumi, kiwi, frutti di bosco, cipolla, cioccolato/cacao, curry e pesto
-['pomodoro', 'passata', 'limone', 'arancia', 'kiwi', 'fragole', 'frutti', 'cipolla', 'cioccolato', 'cacao', 'fondente85', 'curry', 'pesto'].forEach(k => { if (ING[k] && !ING[k].flags.includes('Y')) ING[k].flags += 'Y'; });
+// Reflusso (flag Y): niente pomodoro, agrumi, kiwi, frutti di bosco, cipolla, aglio, cioccolato/cacao, curry, pesto, peperoncino, aceto e simili
+['pomodoro', 'passata', 'limone', 'arancia', 'kiwi', 'fragole', 'frutti', 'cipolla', 'cioccolato', 'cacao', 'fondente85', 'curry', 'pesto', 'aglio', 'lime', 'peperoncino', 'paprika', 'pepe', 'menta', 'aceto', 'balsamico', 'senape', 'ketchup', 'concentrato', 'pelati', 'vinobianco'].forEach(k => { if (ING[k] && !ING[k].flags.includes('Y')) ING[k].flags += 'Y'; });
 // Liquidi: in ricetta e nella spesa si mostrano in ml (valore = densità rispetto all'acqua)
-const LIQ = { latte: 1, bevsoia: 1, bevriso: 1, passata: 1, brodo: 1, salsasoia: 1, olio: .92 };
+const LIQ = { latte: 1, bevsoia: 1, bevriso: 1, passata: 1, brodo: 1, salsasoia: 1, olio: .92, oliosemi: .92, aceto: 1, balsamico: 1.1, vinobianco: 1, panna: 1, latteint: 1, lattecocco: 1, caffe: 1 };
 const gnum = v => v < 1 ? v.toFixed(1).replace('.', ',') : Math.round(v >= 50 ? Math.round(v / 5) * 5 : v);
 const frac = n => { const w = Math.floor(n); return (w ? w : '') + (n - w >= .5 ? '½' : '') || '0'; };
 function amount(k, g) {
@@ -180,7 +180,7 @@ function mainProt(r) {
   if (f.includes('M')) return 'carne bianca';
   if (/[FK]/.test(f)) return 'pesce';
   if (f.includes('U')) return 'uova';
-  if (['ceci', 'lenticchie', 'fagioli', 'borlotti', 'tofu', 'tempeh'].includes(best)) return 'legumi';
+  if (['ceci', 'lenticchie', 'fagioli', 'borlotti', 'tofu', 'tempeh', 'seitan', 'edamame'].includes(best)) return 'legumi';
   return 'latticini';
 }
 const STAPLE = new Set(['olio', 'cipolla', 'passata', 'parmigiano', 'pane', 'pasta', 'riso', 'avena', 'latte', 'farina', 'limone', 'brodo', 'curry', 'salsasoia', 'sesamo', 'semi', 'miele']);
@@ -322,7 +322,7 @@ function viewPeople() {
     const n = needs(p);
     return `<article class="card"><h3><span class="av${p.icon ? ' emo' : ''}">${esc(avatar(p))}</span>${esc(p.name)}</h3><p class="muted">${p.age} anni · ${p.height} cm · ${p.weight} kg · ${GOALS[p.goal]} · dieta ${DIETS[p.diet][0].toLowerCase()}</p>
       <div class="stats"><div><b>${n.kcal}</b>kcal al giorno</div><div><b>${n.prot} g</b>proteine</div><div><b>${n.bmi.toFixed(1)}</b>IMC</div></div>
-      ${n.note ? `<p class="warn">${n.note}</p>` : ''}${(p.allerg || []).includes('Y') ? '<p class="muted small">🔥 Reflusso: evito pomodoro, agrumi, kiwi, frutti di bosco, cipolla, cioccolato e cacao, curry e pesto. Aiuta anche: pasti piccoli, non sdraiarsi subito dopo mangiare. Se i sintomi persistono parlane con il medico.</p>' : ''}<button data-act="edit" data-i="${i}">Modifica</button> <button class="ghost" data-act="delp" data-i="${i}">Elimina</button></article>`;
+      ${n.note ? `<p class="warn">${n.note}</p>` : ''}${(p.allerg || []).includes('Y') ? '<p class="muted small">🔥 Reflusso: evito pomodoro, agrumi, kiwi, frutti di bosco, cipolla, cioccolato e cacao, curry, pesto, aglio, peperoncino e aceto. Aiuta anche: pasti piccoli, non sdraiarsi subito dopo mangiare. Se i sintomi persistono parlane con il medico.</p>' : ''}<button data-act="edit" data-i="${i}">Modifica</button> <button class="ghost" data-act="delp" data-i="${i}">Elimina</button></article>`;
   }).join('');
   const pr = S.prefs;
   const mins = { 15: '15 min', 25: '25 min', 40: '40 min', 60: '1 ora', 180: 'Illimitato' }, diffs = { 1: 'Facile', 2: 'Media', 3: 'Anche difficile' };
@@ -498,7 +498,7 @@ function viewShop() {
   const list = ['Ortofrutta', 'Panetteria', 'Carne e pesce', 'Salumi e formaggi', 'Frigo', 'Surgelati', 'Dispensa', 'Spezie'].filter(c => cats[c]).map(c =>
     `<article class="card"><h3>${c}</h3>${cats[c].sort((a, b) => ING[a].n.localeCompare(ING[b].n)).map(k => `<label class="item${need.has(k) ? ' need' : ''}"><input type="checkbox" data-have="${k}"${have[k] ? ' checked' : ''}><span>${iname(k)}</span><b>${qty(k, sum[k])}</b></label>`).join('')}</article>`).join('');
   return weekNav() + `<div class="grid"><label>Spesa da<select id="from">${opts(Object.fromEntries(DAYS.map((d, i) => [i, d])), fromDay)}</select></label><label>fino a<select id="to">${opts(Object.fromEntries(DAYS.map((d, i) => [i, d])), toDay)}</select></label></div>
-  <p class="muted small">Spunta ciò che hai preso o hai già in casa. <span class="needkey">Barra verde</span>: serve oggi. Pasta, riso, carne e pesce: peso a crudo. Legumi: peso cotto e sgocciolato. Sale, acqua, lievito e aromi non sono in elenco.</p>
+  <p class="muted small">Spunta ciò che hai preso o hai già in casa. <span class="needkey">Barra verde</span>: serve oggi. Pasta, riso, carne e pesce: peso a crudo. Legumi: peso cotto e sgocciolato. Sale, acqua e aromi compaiono qui solo se li usi in una tua ricetta (puoi spuntarli se li hai già in casa).</p>
   ${list || '<p>Crea prima il piano di questa settimana.</p>'}
   <article class="card"><h3>Altro</h3>${extra.map((x, i) => `<div class="item"><input type="checkbox" data-extra="${i}"${x.done ? ' checked' : ''}><span>${esc(x.t)}</span><button class="icon" data-act="delx" data-i="${i}">✕</button></div>`).join('')}
   <form id="addx" class="row"><input name="t" placeholder="Es. caffè, detersivo" required><button>Aggiungi</button></form></article>
@@ -643,7 +643,7 @@ function newRecipe() {
   modal(`<h2>Nuova ricetta</h2><form id="recipe"><label>Nome<input name="name" required></label>
   <fieldset><legend>Adatta per</legend>${ORDER.map(k => `<label class="check"><input type="checkbox" name="meal" value="${k}"> ${SLOT[k]}</label>`).join('')}</fieldset>
   <div class="grid"><label>Minuti<input name="min" type="number" min="1" required value="30"></label><label>Difficoltà<select name="diff">${opts({ 1: 'Facile', 2: 'Media', 3: 'Impegnativa' }, 1)}</select></label></div>
-  <h3>Ingredienti per 1 porzione (in grammi; per i liquidi 1 ml = 1 g)</h3><div id="lines">${line.repeat(4)}</div><button type="button" id="more">+ ingrediente</button>
+  <h3>Ingredienti per 1 porzione (in grammi; per i liquidi 1 ml = 1 g; per spezie e aromi bastano pochi grammi, anche 0,5)</h3><div id="lines">${line.repeat(4)}</div><button type="button" id="more">+ ingrediente</button>
   <label>Preparazione (un passaggio per riga)<textarea name="steps" rows="4" required></textarea></label><button class="primary">Salva ricetta</button></form>`);
   $('#more').onclick = () => $('#lines').insertAdjacentHTML('beforeend', line);
 }

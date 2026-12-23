@@ -101,7 +101,7 @@ marmellata|Marmellata|Dispensa|250|0.5|60|0|
 cacao|Cacao amaro|Dispensa|230|20|11|14|
 zucchero|Zucchero|Dispensa|390|0|100|0|
 savoiardi|Savoiardi|Dispensa|390|8|75|6|GU
-maizena|Maizena|Dispensa|355|0.5|88|0.1|
+maizena|Amido di mais (maizena)|Dispensa|355|0.5|88|0.1|
 budinopro|Budino proteico (pronto)|Frigo|80|10|8|1|L|200
 skyr|Skyr|Frigo|63|11|4|0.2|L|150
 barretta|Barretta proteica|Dispensa|370|35|30|12|LS|60
